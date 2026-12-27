@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--semantic-surface-canvas);
+  color: var(--semantic-text-primary);
+  font-family: var(--typography-font-family-text);
+  font-size: var(--typography-text-single-line-default-size);
+  line-height: var(--typography-text-single-line-default-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+}
+
+/* Tactile controls & cards */
+.tactile-btn {
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.surface-card {
+  background-color: var(--semantic-surface-subtle);
+  border: var(--primitive-border-width-thin) solid var(--semantic-border-default);
+  border-radius: var(--primitive-radius-dialog);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.surface-card:hover {
+  border-color: var(--primitive-color-gray-token-light-1);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Staggered entrance animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp var(--duration-slow) var(--ease-standard) both;
+}
+
+.stagger-1 { animation-delay: 30ms; }
+.stagger-2 { animation-delay: 70ms; }
+.stagger-3 { animation-delay: 110ms; }
+.stagger-4 { animation-delay: 150ms; }
+.stagger-5 { animation-delay: 190ms; }
+.stagger-6 { animation-delay: 230ms; }
+.stagger-7 { animation-delay: 270ms; }
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn var(--duration-fast) var(--ease-standard) both;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast {
+  animation: toastSlideUp var(--duration-base) var(--ease-standard) both;
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-backdrop {
+  animation: backdropFade var(--duration-fast) var(--ease-standard) both;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--semantic-border-default);
+  border-radius: var(--primitive-radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primitive-color-gray-token-light-1);
+}

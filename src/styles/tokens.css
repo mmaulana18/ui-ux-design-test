@@ -1,0 +1,285 @@
+/* ==========================================================================
+   CoreOps Marketing Dashboard — Design System Tokens
+   Generated from W3C DTCG Token Collections (primitives, semantic, typography, components)
+   ========================================================================== */
+
+:root {
+  /* --- Primitives: Neutrals & Grays --- */
+  --primitive-color-neutral-dark: #333333;
+  --primitive-color-neutral-light: #757575;
+  --primitive-color-neutral-white: #ffffff;
+  --primitive-color-neutral-ink-strong: #0f0f0f;
+  --primitive-color-neutral-ink-control: #424242;
+  --primitive-color-neutral-ink-muted: #898989;
+
+  --primitive-color-gray-light-1: #fafafa;
+  --primitive-color-gray-light-2: #f2f2f2;
+  --primitive-color-gray-light-3: #e8e8e8;
+  --primitive-color-gray-light-4: #e0e0e0;
+  --primitive-color-gray-bright: #666666;
+  --primitive-color-gray-dark-1: #444444;
+  --primitive-color-gray-token-light-1: #cccccc;
+  --primitive-color-gray-token-light-2: #eeeeee;
+
+  /* --- Primitives: Palette --- */
+  --primitive-color-yellow-bright: #fcb400;
+  --primitive-color-yellow-base: #e08d00;
+  --primitive-color-yellow-dark-1: #b87503;
+  --primitive-color-yellow-light-1: #ffd66e;
+  --primitive-color-yellow-light-2: #ffeab6;
+
+  --primitive-color-orange-bright: #ff6f2c;
+  --primitive-color-orange-base: #f7653b;
+  --primitive-color-orange-dark-1: #d74d26;
+  --primitive-color-orange-light-1: #ffa981;
+  --primitive-color-orange-light-2: #fee2d5;
+
+  --primitive-color-red-bright: #f82b60;
+  --primitive-color-red-base: #ef3061;
+  --primitive-color-red-dark-1: #ba1e45;
+  --primitive-color-red-light-1: #ff9eb7;
+  --primitive-color-red-light-2: #ffdce5;
+
+  --primitive-color-pink-bright: #ff08c2;
+  --primitive-color-pink-base: #e929ba;
+  --primitive-color-pink-dark-1: #b2158b;
+  --primitive-color-pink-light-1: #f99de2;
+  --primitive-color-pink-light-2: #ffdaf6;
+
+  --primitive-color-purple-bright: #8b46ff;
+  --primitive-color-purple-base: #7c39ed;
+  --primitive-color-purple-dark-1: #6b1cb0;
+  --primitive-color-purple-light-1: #cdb0ff;
+  --primitive-color-purple-light-2: #ede3fe;
+
+  --primitive-color-blue-bright: #2d7ff9;
+  --primitive-color-blue-base: #1283da;
+  --primitive-color-blue-dark-1: #2750ae;
+  --primitive-color-blue-light-1: #9cc7ff;
+  --primitive-color-blue-light-2: #cfdfff;
+  --primitive-color-blue-linked-record: #e9eef9;
+
+  --primitive-color-cyan-bright: #18bfff;
+  --primitive-color-cyan-base: #01a9db;
+  --primitive-color-cyan-dark-1: #0b76b7;
+  --primitive-color-cyan-light-1: #77d1f3;
+  --primitive-color-cyan-light-2: #d0f0fd;
+
+  --primitive-color-teal-bright: #20d9d2;
+  --primitive-color-teal-base: #02aaa4;
+  --primitive-color-teal-dark-1: #06a09b;
+  --primitive-color-teal-light-1: #72ddc3;
+  --primitive-color-teal-light-2: #c2f5e9;
+
+  --primitive-color-green-bright: #20c933;
+  --primitive-color-green-base: #11af22;
+  --primitive-color-green-dark-1: #338a17;
+  --primitive-color-green-light-1: #93e088;
+  --primitive-color-green-light-2: #d1f7c4;
+
+  /* --- Primitives: Token Inks --- */
+  --primitive-color-token-ink-yellow: #3b2501;
+  --primitive-color-token-ink-orange: #6b2613;
+  --primitive-color-token-ink-red: #4c0c1c;
+  --primitive-color-token-ink-pink: #400832;
+  --primitive-color-token-ink-purple: #280b42;
+  --primitive-color-token-ink-blue: #102046;
+  --primitive-color-token-ink-cyan: #04283f;
+  --primitive-color-token-ink-teal: #012524;
+  --primitive-color-token-ink-green: #0b1d05;
+  --primitive-color-token-ink-gray: #040404;
+
+  /* --- Primitives: Alpha --- */
+  --primitive-color-alpha-black-10: rgba(0, 0, 0, 0.1);
+  --primitive-color-alpha-black-25: rgba(0, 0, 0, 0.25);
+
+  /* --- Primitives: Spacing --- */
+  --primitive-spacing-0: 0px;
+  --primitive-spacing-1: 4px;
+  --primitive-spacing-2: 8px;
+  --primitive-spacing-3: 16px;
+  --primitive-spacing-4: 32px;
+  --primitive-spacing-5: 64px;
+  --primitive-spacing-6: 128px;
+  --primitive-spacing-7: 256px;
+  --primitive-spacing-8: 512px;
+
+  /* --- Primitives: Radius --- */
+  --primitive-radius-none: 0px;
+  --primitive-radius-control: 3px;
+  --primitive-radius-container: 5px;
+  --primitive-radius-dialog: 6px;
+  --primitive-radius-pill: 99px;
+  --primitive-radius-token: 100px;
+  --primitive-radius-full: 9999px;
+
+  /* --- Primitives: Border Widths, Icons & Control Heights --- */
+  --primitive-border-width-thin: 1px;
+  --primitive-border-width-default: 2px;
+
+  --primitive-icon-size-sm: 12px;
+  --primitive-icon-size-default: 16px;
+  --primitive-icon-size-lg: 24px;
+
+  --primitive-control-height-sm: 28px;
+  --primitive-control-height-default: 32px;
+  --primitive-control-height-lg: 36px;
+
+  /* --- Semantic: Surfaces --- */
+  --semantic-surface-canvas: var(--primitive-color-neutral-white);
+  --semantic-surface-subtle: var(--primitive-color-gray-light-1);
+  --semantic-surface-control: var(--primitive-color-gray-light-2);
+  --semantic-surface-control-hover: var(--primitive-color-gray-light-3);
+  --semantic-surface-inverse: var(--primitive-color-neutral-dark);
+  --semantic-surface-linked-record: var(--primitive-color-blue-linked-record);
+  --semantic-surface-scrim: var(--primitive-color-alpha-black-25);
+
+  /* --- Semantic: Text --- */
+  --semantic-text-primary: var(--primitive-color-neutral-dark);
+  --semantic-text-strong: var(--primitive-color-neutral-ink-strong);
+  --semantic-text-control: var(--primitive-color-neutral-ink-control);
+  --semantic-text-secondary: var(--primitive-color-neutral-light);
+  --semantic-text-muted: var(--primitive-color-neutral-ink-muted);
+  --semantic-text-inverse: var(--primitive-color-neutral-white);
+  --semantic-text-link: var(--primitive-color-blue-bright);
+
+  /* --- Semantic: Borders --- */
+  --semantic-border-subtle: var(--primitive-color-gray-light-2);
+  --semantic-border-default: var(--primitive-color-gray-light-4);
+  --semantic-border-strong: var(--primitive-color-gray-light-3);
+  --semantic-border-avatar: var(--primitive-color-gray-token-light-2);
+  --semantic-border-dialog: var(--primitive-color-alpha-black-10);
+  --semantic-border-focus: var(--primitive-color-blue-bright);
+
+  /* --- Semantic: Actions --- */
+  --semantic-action-primary: var(--primitive-color-blue-bright);
+  --semantic-action-primary-hover: var(--primitive-color-blue-base);
+  --semantic-action-primary-dark: var(--primitive-color-blue-dark-1);
+  --semantic-action-danger: var(--primitive-color-red-base);
+  --semantic-action-danger-bright: var(--primitive-color-red-bright);
+  --semantic-action-danger-dark: var(--primitive-color-red-dark-1);
+
+  /* --- Semantic: Brand Accent --- */
+  --semantic-brand-primary: var(--primitive-color-purple-base);
+  --semantic-brand-bright: var(--primitive-color-purple-bright);
+  --semantic-brand-dark: var(--primitive-color-purple-dark-1);
+  --semantic-brand-subtle: var(--primitive-color-purple-light-2);
+  --semantic-brand-ink: var(--primitive-color-token-ink-purple);
+
+  /* --- Semantic: Status --- */
+  --semantic-status-positive: var(--primitive-color-green-bright);
+  --semantic-status-positive-subtle: var(--primitive-color-green-light-2);
+  --semantic-status-positive-text: var(--primitive-color-token-ink-green);
+
+  --semantic-status-warning: var(--primitive-color-yellow-bright);
+  --semantic-status-warning-subtle: var(--primitive-color-yellow-light-2);
+  --semantic-status-warning-text: var(--primitive-color-token-ink-yellow);
+
+  --semantic-status-critical: var(--primitive-color-red-base);
+  --semantic-status-critical-subtle: var(--primitive-color-red-light-2);
+  --semantic-status-critical-text: var(--primitive-color-token-ink-red);
+
+  --semantic-status-info: var(--primitive-color-cyan-bright);
+  --semantic-status-info-subtle: var(--primitive-color-cyan-light-2);
+  --semantic-status-info-text: var(--primitive-color-token-ink-cyan);
+
+  /* --- Semantic: Indicators --- */
+  --semantic-indicator-progress-track: var(--primitive-color-gray-token-light-1);
+  --semantic-indicator-loader-track: var(--primitive-color-alpha-black-25);
+
+  /* --- Typography --- */
+  --typography-font-family-display: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --typography-font-family-text: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --typography-font-weight-regular: 400;
+  --typography-font-weight-medium: 500;
+  --typography-font-weight-semibold: 600;
+  --typography-font-weight-bold: 700;
+
+  --typography-text-single-line-small-size: 11px;
+  --typography-text-single-line-small-line-height: 14px;
+  --typography-text-single-line-default-size: 13px;
+  --typography-text-single-line-default-line-height: 16px;
+  --typography-text-single-line-large-size: 15px;
+  --typography-text-single-line-large-line-height: 20px;
+  --typography-text-single-line-xlarge-size: 17px;
+  --typography-text-single-line-xlarge-line-height: 24px;
+
+  --typography-text-paragraph-small-size: 11px;
+  --typography-text-paragraph-small-line-height: 16px;
+  --typography-text-paragraph-default-size: 13px;
+  --typography-text-paragraph-default-line-height: 20px;
+  --typography-text-paragraph-large-size: 15px;
+  --typography-text-paragraph-large-line-height: 22px;
+  --typography-text-paragraph-xlarge-size: 17px;
+  --typography-text-paragraph-xlarge-line-height: 26px;
+
+  --typography-heading-xsmall-size: 15px;
+  --typography-heading-xsmall-line-height: 22px;
+  --typography-heading-small-size: 17px;
+  --typography-heading-small-line-height: 24px;
+  --typography-heading-default-size: 21px;
+  --typography-heading-default-line-height: 26px;
+  --typography-heading-large-size: 23px;
+  --typography-heading-large-line-height: 29px;
+  --typography-heading-xlarge-size: 27px;
+  --typography-heading-xlarge-line-height: 34px;
+  --typography-heading-xxlarge-size: 35px;
+  --typography-heading-xxlarge-line-height: 44px;
+
+  --typography-heading-all-caps-xsmall-size: 11px;
+  --typography-heading-all-caps-xsmall-line-height: 16px;
+  --typography-heading-all-caps-tracking: 0.05em;
+
+  /* --- Components --- */
+  --component-button-radius: 3px;
+  --component-button-height-sm: 28px;
+  --component-button-height-default: 32px;
+  --component-button-height-lg: 36px;
+  --component-button-padding-x-sm: 10px;
+  --component-button-padding-x-default: 12px;
+  --component-button-padding-x-lg: 14px;
+
+  --component-input-radius: 3px;
+  --component-input-height-sm: 28px;
+  --component-input-height-default: 32px;
+  --component-input-height-lg: 36px;
+
+  --component-select-radius: 3px;
+  --component-select-height-sm: 28px;
+  --component-select-height-default: 32px;
+  --component-select-height-lg: 36px;
+
+  --component-tooltip-radius: 3px;
+  --component-dialog-radius: 6px;
+  --component-dialog-padding: 16px;
+  --component-token-pill-radius: 100px;
+
+  /* --- Motion & Elevation System --- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+
+  --shadow-card-hover: 0 4px 14px rgba(15, 15, 15, 0.06), 0 1px 2px rgba(15, 15, 15, 0.04);
+  --shadow-popover: 0 10px 28px rgba(15, 15, 15, 0.1), 0 2px 6px rgba(15, 15, 15, 0.05);
+  --shadow-modal: 0 24px 64px rgba(15, 15, 15, 0.16), 0 4px 16px rgba(15, 15, 15, 0.08);
+  --shadow-toast: 0 12px 32px rgba(15, 15, 15, 0.14), 0 2px 8px rgba(15, 15, 15, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
