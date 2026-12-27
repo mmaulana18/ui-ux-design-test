@@ -1,0 +1,170 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { Sidebar } from "@/components/Sidebar";
+import { CommandPalette } from "@/components/CommandPalette";
+import { ToastContainer, type ToastItem } from "@/components/ToastContainer";
+import { INITIAL_CAMPAIGNS } from "@/data/marketingData";
+import { INITIAL_PATIENTS } from "@/data/medicalData";
+
+interface AppShellContextValue {
+  pushToast: (
+    message: string,
+    opts?: { tone?: "success" | "info"; onUndo?: () => void }
+  ) => void;
+  openMobileMenu: () => void;
+  openCommandPalette: () => void;
+  pendingSearch: { route: "/marketing" | "/medical-report"; query: string } | null;
+  consumePendingSearch: () => void;
+  registerNewAction: (
+    route: "/marketing" | "/medical-report",
+    handler: () => void
+  ) => () => void;
+}
+
+const AppShellContext = createContext<AppShellContextValue | null>(null);
+
+export function useAppShell(): AppShellContextValue {
+  const ctx = useContext(AppShellContext);
+  if (!ctx) {
+    throw new Error("useAppShell must be used inside AppShell");
+  }
+  return ctx;
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [pendingSearch, setPendingSearch] = useState<{
+    route: "/marketing" | "/medical-report";
+    query: string;
+  } | null>(null);
+
+  const actionHandlersRef = useRef<
+    Partial<Record<"/marketing" | "/medical-report", () => void>>
+  >({});
+
+  const pushToast = useCallback(
+    (message: string, opts?: { tone?: "success" | "info"; onUndo?: () => void }) => {
+      const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      setToasts((prev) => [...prev.slice(-2), { id, message, ...opts }]);
+      setTimeout(() => {
+        setToasts((prev) => prev.filter((t) => t.id !== id));
+      }, 4800);
+    },
+    []
+  );
+
+  const dismissToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const registerNewAction = useCallback(
+    (route: "/marketing" | "/medical-report", handler: () => void) => {
+      actionHandlersRef.current[route] = handler;
+      return () => {
+        if (actionHandlersRef.current[route] === handler) {
+          delete actionHandlersRef.current[route];
+        }
+      };
+    },
+    []
+  );
+
+  // Global keyboard shortcuts: Cmd/Ctrl + K or Cmd/Ctrl + L
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        (e.metaKey || e.ctrlKey) &&
+        (e.key.toLowerCase() === "k" || e.key.toLowerCase() === "l")
+      ) {
+        e.preventDefault();
+        setCmdOpen((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const triggerRouteNewAction = (route: "/marketing" | "/medical-report") => {
+    if (pathname === route && actionHandlersRef.current[route]) {
+      actionHandlersRef.current[route]?.();
+    } else {
+      router.push(route);
+      setTimeout(() => {
+        actionHandlersRef.current[route]?.();
+      }, 280);
+    }
+  };
+
+  return (
+    <AppShellContext.Provider
+      value={{
+        pushToast,
+        openMobileMenu: () => setMobileMenuOpen(true),
+        openCommandPalette: () => setCmdOpen(true),
+        pendingSearch,
+        consumePendingSearch: () => setPendingSearch(null),
+        registerNewAction,
+      }}
+    >
+      <div
+        className="flex min-h-screen w-full"
+        style={{ backgroundColor: "var(--semantic-surface-canvas)" }}
+      >
+        <Sidebar
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+          mobileOpen={mobileMenuOpen}
+          onCloseMobile={() => setMobileMenuOpen(false)}
+          onOpenSearch={() => setCmdOpen(true)}
+          onPreviewSection={(label) =>
+            pushToast(`${label} module preview — switch between Marketing & Medical Report`, {
+              tone: "info",
+            })
+          }
+        />
+
+        <main className="flex-1 min-w-0 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
+          <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-4">
+            {children}
+          </div>
+        </main>
+      </div>
+
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        campaigns={INITIAL_CAMPAIGNS}
+        patients={INITIAL_PATIENTS}
+        onNavigate={(route) => router.push(route)}
+        onSelectCampaign={(cmp) => {
+          setPendingSearch({ route: "/marketing", query: cmp.name });
+          if (pathname !== "/marketing") router.push("/marketing");
+        }}
+        onSelectPatient={(pat) => {
+          setPendingSearch({ route: "/medical-report", query: pat.name });
+          if (pathname !== "/medical-report") router.push("/medical-report");
+        }}
+        onNewCampaign={() => triggerRouteNewAction("/marketing")}
+        onNewReport={() => triggerRouteNewAction("/medical-report")}
+      />
+
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+    </AppShellContext.Provider>
+  );
+}

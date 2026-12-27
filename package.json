@@ -2,7 +2,7 @@
   "name": "coreops-marketing-dashboard",
   "version": "1.0.0",
   "private": true,
-  "description": "CoreOps Marketing Analytics Dashboard — 100% token-driven Next.js App Router web application with interactive charts and 60fps micro-interactions.",
+  "description": "CoreOps Unified Operations Dashboard — 100% token-driven multi-page Next.js App Router web application (/marketing and /medical-report) with interactive charts and 60fps micro-interactions.",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",

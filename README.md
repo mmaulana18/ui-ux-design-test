@@ -1,32 +1,26 @@
-# CoreOps Marketing Dashboard
+# CoreOps Unified Dashboard (`/marketing` + `/medical-report`)
 
-A 100% token-driven, interactive marketing analytics web application built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, implementing the **CoreOps Marketing Dashboard** design system with 60fps micro-interactions and responsive SVG data visualizations.
+A **100% design-token-driven**, multi-page Next.js (App Router) + TypeScript + Tailwind CSS web application combining **Marketing Analytics** and **Clinical Medical Reporting** inside a shared interactive App Shell.
 
-## Key Features
+## Routes
 
-- **100% Token-Driven Architecture (`src/styles/tokens.css`)** — Full CSS custom property hierarchy (`--primitive-*`, `--semantic-*`, `--typography-*`, `--component-*`) plus motion tokens (`--ease-standard`, `--duration-fast/base/slow`) and `prefers-reduced-motion` support.
-- **Interactive Data Visualizations**
-  - **KPI Overview Row:** Smooth animated count-up transitions across timeframes (`Last 30 days`, `Last 7 days`, `Last 90 days`).
-  - **Acquisition Funnel:** Interactive 4-stage bar + bezier flow chart with synchronized legend highlighting and step-to-step conversion tooltips.
-  - **Spend by Channel Gauge:** Animated 4-segment semi-circle gauge with dynamic center percentage/spend readout on segment or legend hover.
-  - **Tabbed Channel Breakdown:** Switch between `Channels`, `Campaigns`, `Landing pages`, and `Sessions` with re-animated progress bars and hover session tooltips.
-  - **Ad Spend & ROAS Combo Chart:** Dual Y-axis bar + line chart (`Jan–Dec`) with hover crosshair, bar glow, expanded ROAS halo markers, and year selector (`This year` / `Last year`).
-  - **Multi-Series Visitors Area Chart:** 3 smooth spline area series (`Organic`, `Paid`, `Social`) with synchronized 3-dot hover tooltips and clickable legend series toggles.
-- **Full Campaign Operations Table**
-  - Real-time search, multi-filter dropdowns (`Channel`, `Objective`, `Spend`), column sorting (`Campaign`, `Spend`), and pagination.
-  - Inline `Delivery` status switcher (`Active`, `Paused`, `Draft`), quick create/edit modal, duplicate/delete actions, and a floating bulk action bar.
-  - Animated toast notifications with working **Undo** support.
-- **Command Palette (`⌘K` / `⌘L`) & Collapsible Sidebar**
-  - Instant search across campaigns, actions, and workspace navigation.
-  - Smooth collapsible desktop sidebar (`240px <-> 72px`) with hover tooltips and a responsive mobile drawer.
+| Route | Workspace | Highlights |
+| --- | --- | --- |
+| `/` | Redirect | Redirects cleanly to `/marketing` |
+| `/marketing` | **Marketing Analytics** | 4 animated KPI cards, 5 interactive hover charts, 10-row Campaigns Table with inline delivery switcher, bulk actions, modal CRUD, and undo toasts |
+| `/medical-report` | **Clinical Medical Report** | Patient profile quick-edit, interactive weekly Steps chart, 3-segment Sleep Score arc gauge, 15–31 Most Active Days calendar with concentric mini rings, animated Daily Activity rings, clinical Alerts with acknowledge/undo, and 12-row Patients Table with inline admission/status switchers & clinical detail drawer |
 
-## Tech Stack
+## Shared Architecture
 
-- **Framework:** Next.js 15 (App Router)
-- **Language:** TypeScript 5
-- **Styling:** Tailwind CSS v4 + W3C DTCG CSS Custom Properties (`src/styles/tokens.css`)
-- **Typography:** Inter via `next/font/google`
-- **Icons:** `lucide-react`
+### 1. Design Token System (`src/styles/tokens.css`)
+- **Primitives, Semantic, Typography & Components CSS Variables:** `--primitive-*`, `--semantic-*`, `--typography-*`, and `--component-*` mapped directly from W3C DTCG JSON token collections.
+- **Typography:** Google Font `Inter` loaded via `next/font/google`.
+- **60fps Motion & Accessibility:** Standardized motion curves (`--ease-standard: cubic-bezier(0.2, 0, 0, 1)`, `--duration-fast/base/slow`) with full `@media (prefers-reduced-motion: reduce)` support.
+
+### 2. Shared App Shell (`src/components/AppShell.tsx`)
+- **Collapsible Sidebar (`240px ↔ 72px`) + Mobile Slide-Over Drawer:** Real Next.js `<Link>` routing between `/marketing` and `/medical-report` with `usePathname()` active pill state.
+- **Global Command Palette (`⌘K` / `⌘L`):** Jump across pages, trigger quick actions (`Create new campaign`, `File a medical report`), or search both **Campaigns** and **Patients** from anywhere.
+- **Global Toast System:** Animated bottom-right notifications with working `Undo` restoration.
 
 ## Getting Started
 
@@ -35,12 +29,15 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open:
+- [http://localhost:3000/marketing](http://localhost:3000/marketing)
+- [http://localhost:3000/medical-report](http://localhost:3000/medical-report)
 
-## Production Build & Typecheck
+## Quality Checks & Static Export Build
 
 ```bash
-npm run typecheck
+npx tsc --noEmit
 npm run build
-npm run start
 ```
+
+Configured with `output: "export"` and `wrangler.jsonc` (`assets.directory: "./out"`) for instant static hosting on Cloudflare Workers or any static CDN.

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Home,
   MessageSquare,
@@ -33,22 +35,26 @@ export type NavSection =
   | "Settings";
 
 interface SidebarProps {
-  activeNav: NavSection;
-  onSelectNav: (nav: NavSection) => void;
   collapsed: boolean;
   onToggleCollapse: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
   onOpenSearch: () => void;
+  onPreviewSection: (label: NavSection) => void;
 }
 
-const MAIN_MENU: { label: NavSection; icon: typeof Home; badge?: string }[] = [
+const MAIN_MENU: {
+  label: NavSection;
+  href?: "/marketing" | "/medical-report";
+  icon: typeof Home;
+  badge?: string;
+}[] = [
   { label: "Home", icon: Home, badge: "152" },
   { label: "Projects", icon: FolderKanban },
-  { label: "Marketing", icon: Megaphone },
+  { label: "Marketing", href: "/marketing", icon: Megaphone },
   { label: "Calendar", icon: Calendar },
   { label: "Finance", icon: Wallet },
-  { label: "Medical Report", icon: FileHeart },
+  { label: "Medical Report", href: "/medical-report", icon: FileHeart },
   { label: "Profile", icon: User },
 ];
 
@@ -58,15 +64,23 @@ const BOTTOM_MENU: { label: NavSection; icon: typeof LifeBuoy }[] = [
 ];
 
 export function Sidebar({
-  activeNav,
-  onSelectNav,
   collapsed,
   onToggleCollapse,
   mobileOpen,
   onCloseMobile,
   onOpenSearch,
+  onPreviewSection,
 }: SidebarProps) {
+  const pathname = usePathname();
   const [activeTopTab, setActiveTopTab] = useState<"home" | "messages" | "workspace">("home");
+
+  const isRouteActive = (href?: string) => {
+    if (!href) return false;
+    if (href === "/marketing" && (pathname === "/" || pathname.startsWith("/marketing"))) {
+      return true;
+    }
+    return pathname.startsWith(href);
+  };
 
   const sidebarInner = (isDrawer: boolean) => {
     const isCompact = !isDrawer && collapsed;
@@ -83,7 +97,10 @@ export function Sidebar({
         <div className="flex flex-col gap-4">
           {/* Top 3 Icon Tabs */}
           {!isCompact ? (
-            <div className="flex items-center gap-1" style={{ height: "var(--primitive-control-height-default)" }}>
+            <div
+              className="flex items-center gap-1"
+              style={{ height: "var(--primitive-control-height-default)" }}
+            >
               {[
                 { id: "home" as const, icon: Home, label: "Overview" },
                 { id: "messages" as const, icon: MessageSquare, label: "Messages" },
@@ -170,7 +187,7 @@ export function Sidebar({
               {!isCompact && (
                 <button
                   type="button"
-                  onClick={() => onSelectNav("Profile")}
+                  onClick={() => onPreviewSection("Profile")}
                   className="tactile-btn flex items-center gap-1 truncate cursor-pointer hover:opacity-80"
                   style={{
                     color: "var(--semantic-text-strong)",
@@ -246,33 +263,28 @@ export function Sidebar({
           <nav className="flex flex-col gap-1" aria-label="Main navigation">
             {MAIN_MENU.map((item) => {
               const Icon = item.icon;
-              const active = activeNav === item.label;
-              return (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => {
-                    onSelectNav(item.label);
-                    if (isDrawer) onCloseMobile();
-                  }}
-                  title={isCompact ? item.label : undefined}
-                  className={`tactile-btn group relative flex items-center ${
-                    isCompact ? "justify-center px-0" : "justify-between px-2.5"
-                  } w-full cursor-pointer ${
-                    active ? "" : "hover:bg-[var(--semantic-surface-control)]"
-                  }`}
-                  style={{
-                    height: "var(--primitive-control-height-lg)",
-                    borderRadius: "var(--primitive-radius-dialog)",
-                    backgroundColor: active ? "var(--semantic-brand-primary)" : "transparent",
-                    color: active
-                      ? "var(--semantic-text-inverse)"
-                      : "var(--semantic-text-control)",
-                    fontWeight: active
-                      ? "var(--typography-font-weight-semibold)"
-                      : "var(--typography-font-weight-medium)",
-                  }}
-                >
+              const active = isRouteActive(item.href);
+
+              const sharedClass = `tactile-btn group relative flex items-center ${
+                isCompact ? "justify-center px-0" : "justify-between px-2.5"
+              } w-full cursor-pointer no-underline ${
+                active ? "" : "hover:bg-[var(--semantic-surface-control)]"
+              }`;
+
+              const sharedStyle = {
+                height: "var(--primitive-control-height-lg)",
+                borderRadius: "var(--primitive-radius-dialog)",
+                backgroundColor: active ? "var(--semantic-brand-primary)" : "transparent",
+                color: active
+                  ? "var(--semantic-text-inverse)"
+                  : "var(--semantic-text-control)",
+                fontWeight: active
+                  ? "var(--typography-font-weight-semibold)"
+                  : "var(--typography-font-weight-medium)",
+              } as const;
+
+              const innerContent = (
+                <>
                   <span className="flex items-center gap-2.5 min-w-0">
                     <Icon
                       size={16}
@@ -316,6 +328,40 @@ export function Sidebar({
                       {item.label}
                     </span>
                   )}
+                </>
+              );
+
+              if (item.href) {
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => {
+                      if (isDrawer) onCloseMobile();
+                    }}
+                    title={isCompact ? item.label : undefined}
+                    className={sharedClass}
+                    style={sharedStyle}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    {innerContent}
+                  </Link>
+                );
+              }
+
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    onPreviewSection(item.label);
+                    if (isDrawer) onCloseMobile();
+                  }}
+                  title={isCompact ? item.label : undefined}
+                  className={sharedClass}
+                  style={sharedStyle}
+                >
+                  {innerContent}
                 </button>
               );
             })}
@@ -327,13 +373,12 @@ export function Sidebar({
           <div className="flex flex-col gap-1">
             {BOTTOM_MENU.map((item) => {
               const Icon = item.icon;
-              const active = activeNav === item.label;
               return (
                 <button
                   key={item.label}
                   type="button"
                   onClick={() => {
-                    onSelectNav(item.label);
+                    onPreviewSection(item.label);
                     if (isDrawer) onCloseMobile();
                   }}
                   title={isCompact ? item.label : undefined}
@@ -343,7 +388,7 @@ export function Sidebar({
                   style={{
                     height: "var(--primitive-control-height-default)",
                     borderRadius: "var(--primitive-radius-dialog)",
-                    backgroundColor: active ? "var(--semantic-surface-control)" : "transparent",
+                    backgroundColor: "transparent",
                     color: "var(--semantic-text-control)",
                     fontWeight: "var(--typography-font-weight-medium)",
                   }}

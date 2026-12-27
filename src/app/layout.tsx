@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
 const inter = Inter({
@@ -10,9 +11,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "CoreOps — Marketing Analytics Dashboard",
+  title: "CoreOps — Unified Operations Dashboard",
   description:
-    "Token-driven interactive marketing analytics dashboard with real-time charts, acquisition funnel, channel spend gauge, and campaign management.",
+    "Token-driven multi-page CoreOps dashboard featuring interactive Marketing Analytics (/marketing) and Clinical Medical Report (/medical-report) workspaces.",
 };
 
 export default function RootLayout({
@@ -22,7 +23,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }
