@@ -13,8 +13,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { Sidebar } from "@/components/Sidebar";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ToastContainer, type ToastItem } from "@/components/ToastContainer";
+import { INITIAL_CUSTOMERS } from "@/data/homeData";
 import { INITIAL_CAMPAIGNS } from "@/data/marketingData";
 import { INITIAL_PATIENTS } from "@/data/medicalData";
+
+export type AppRoute = "/home" | "/marketing" | "/medical-report";
 
 interface AppShellContextValue {
   pushToast: (
@@ -23,12 +26,9 @@ interface AppShellContextValue {
   ) => void;
   openMobileMenu: () => void;
   openCommandPalette: () => void;
-  pendingSearch: { route: "/marketing" | "/medical-report"; query: string } | null;
+  pendingSearch: { route: AppRoute; query: string } | null;
   consumePendingSearch: () => void;
-  registerNewAction: (
-    route: "/marketing" | "/medical-report",
-    handler: () => void
-  ) => () => void;
+  registerNewAction: (route: AppRoute, handler: () => void) => () => void;
 }
 
 const AppShellContext = createContext<AppShellContextValue | null>(null);
@@ -50,16 +50,17 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [pendingSearch, setPendingSearch] = useState<{
-    route: "/marketing" | "/medical-report";
+    route: AppRoute;
     query: string;
   } | null>(null);
 
-  const actionHandlersRef = useRef<
-    Partial<Record<"/marketing" | "/medical-report", () => void>>
-  >({});
+  const actionHandlersRef = useRef<Partial<Record<AppRoute, () => void>>>({});
 
   const pushToast = useCallback(
-    (message: string, opts?: { tone?: "success" | "info"; onUndo?: () => void }) => {
+    (
+      message: string,
+      opts?: { tone?: "success" | "info"; onUndo?: () => void }
+    ) => {
       const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
       setToasts((prev) => [...prev.slice(-2), { id, message, ...opts }]);
       setTimeout(() => {
@@ -74,7 +75,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, []);
 
   const registerNewAction = useCallback(
-    (route: "/marketing" | "/medical-report", handler: () => void) => {
+    (route: AppRoute, handler: () => void) => {
       actionHandlersRef.current[route] = handler;
       return () => {
         if (actionHandlersRef.current[route] === handler) {
@@ -100,7 +101,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const triggerRouteNewAction = (route: "/marketing" | "/medical-report") => {
+  const triggerRouteNewAction = (route: AppRoute) => {
     if (pathname === route && actionHandlersRef.current[route]) {
       actionHandlersRef.current[route]?.();
     } else {
@@ -133,9 +134,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           onCloseMobile={() => setMobileMenuOpen(false)}
           onOpenSearch={() => setCmdOpen(true)}
           onPreviewSection={(label) =>
-            pushToast(`${label} module preview — switch between Marketing & Medical Report`, {
-              tone: "info",
-            })
+            pushToast(
+              `${label} workspace preview — live pages: Home, Marketing & Medical Report`,
+              { tone: "info" }
+            )
           }
         />
 
@@ -149,9 +151,14 @@ export function AppShell({ children }: { children: ReactNode }) {
       <CommandPalette
         open={cmdOpen}
         onClose={() => setCmdOpen(false)}
+        customers={INITIAL_CUSTOMERS}
         campaigns={INITIAL_CAMPAIGNS}
         patients={INITIAL_PATIENTS}
         onNavigate={(route) => router.push(route)}
+        onSelectCustomer={(cust) => {
+          setPendingSearch({ route: "/home", query: cust.name });
+          if (pathname !== "/home") router.push("/home");
+        }}
         onSelectCampaign={(cmp) => {
           setPendingSearch({ route: "/marketing", query: cmp.name });
           if (pathname !== "/marketing") router.push("/marketing");
@@ -160,6 +167,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           setPendingSearch({ route: "/medical-report", query: pat.name });
           if (pathname !== "/medical-report") router.push("/medical-report");
         }}
+        onNewTicket={() => triggerRouteNewAction("/home")}
         onNewCampaign={() => triggerRouteNewAction("/marketing")}
         onNewReport={() => triggerRouteNewAction("/medical-report")}
       />

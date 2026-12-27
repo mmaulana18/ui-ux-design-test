@@ -3,24 +3,32 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Search,
+  Home,
   Megaphone,
   FileHeart,
   ArrowRight,
   Plus,
   Compass,
   UserRound,
+  Users,
 } from "lucide-react";
+import type { AppRoute } from "@/components/AppShell";
+import type { CustomerRecord } from "@/data/homeData";
+import { formatDotPrice } from "@/data/homeData";
 import type { Campaign } from "@/data/marketingData";
 import type { PatientRecord } from "@/data/medicalData";
 
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
+  customers: CustomerRecord[];
   campaigns: Campaign[];
   patients: PatientRecord[];
-  onNavigate: (route: "/marketing" | "/medical-report") => void;
+  onNavigate: (route: AppRoute) => void;
+  onSelectCustomer: (customer: CustomerRecord) => void;
   onSelectCampaign: (campaign: Campaign) => void;
   onSelectPatient: (patient: PatientRecord) => void;
+  onNewTicket: () => void;
   onNewCampaign: () => void;
   onNewReport: () => void;
 }
@@ -28,11 +36,14 @@ interface CommandPaletteProps {
 export function CommandPalette({
   open,
   onClose,
+  customers,
   campaigns,
   patients,
   onNavigate,
+  onSelectCustomer,
   onSelectCampaign,
   onSelectPatient,
+  onNewTicket,
   onNewCampaign,
   onNewReport,
 }: CommandPaletteProps) {
@@ -52,11 +63,24 @@ export function CommandPalette({
     const q = query.trim().toLowerCase();
     const items: {
       id: string;
-      group: "Navigation" | "Actions" | "Campaigns" | "Patients";
+      group: "Navigation" | "Actions" | "Customers" | "Campaigns" | "Patients";
       label: string;
       meta: string;
       run: () => void;
     }[] = [];
+
+    if (!q || "home workspace overview revenue customers".includes(q)) {
+      items.push({
+        id: "nav-home",
+        group: "Navigation",
+        label: "Go to Home Dashboard",
+        meta: "/home",
+        run: () => {
+          onNavigate("/home");
+          onClose();
+        },
+      });
+    }
 
     if (!q || "marketing dashboard analytics campaigns".includes(q)) {
       items.push({
@@ -80,6 +104,19 @@ export function CommandPalette({
         run: () => {
           onNavigate("/medical-report");
           onClose();
+        },
+      });
+    }
+
+    if (!q || "create ticket customer order add home".includes(q)) {
+      items.push({
+        id: "action-new-ticket",
+        group: "Actions",
+        label: "Create ticket / customer order",
+        meta: "Home",
+        run: () => {
+          onClose();
+          onNewTicket();
         },
       });
     }
@@ -109,6 +146,30 @@ export function CommandPalette({
         },
       });
     }
+
+    customers
+      .filter(
+        (c) =>
+          !q ||
+          c.name.toLowerCase().includes(q) ||
+          c.purchase.toLowerCase().includes(q) ||
+          c.status.toLowerCase().includes(q) ||
+          c.product.toLowerCase().includes(q) ||
+          c.region.toLowerCase().includes(q)
+      )
+      .slice(0, q ? 5 : 3)
+      .forEach((c) => {
+        items.push({
+          id: c.id,
+          group: "Customers",
+          label: c.name,
+          meta: `${c.purchase} · ${c.status} · ${formatDotPrice(c.price)}`,
+          run: () => {
+            onSelectCustomer(c);
+            onClose();
+          },
+        });
+      });
 
     campaigns
       .filter(
@@ -141,7 +202,7 @@ export function CommandPalette({
           p.admission.toLowerCase().includes(q) ||
           p.conditions.some((cond) => cond.toLowerCase().includes(q))
       )
-      .slice(0, q ? 6 : 4)
+      .slice(0, q ? 5 : 3)
       .forEach((p) => {
         items.push({
           id: p.id,
@@ -158,12 +219,15 @@ export function CommandPalette({
     return items;
   }, [
     query,
+    customers,
     campaigns,
     patients,
     onClose,
     onNavigate,
+    onNewTicket,
     onNewCampaign,
     onNewReport,
+    onSelectCustomer,
     onSelectCampaign,
     onSelectPatient,
   ]);
@@ -195,7 +259,7 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4"
       role="dialog"
       aria-modal="true"
       aria-label="Global Command Palette"
@@ -206,7 +270,7 @@ export function CommandPalette({
         onClick={onClose}
       />
       <div
-        className="animate-scale-in relative z-10 w-full max-w-[560px] overflow-hidden"
+        className="animate-scale-in relative z-10 w-full max-w-[580px] overflow-hidden"
         style={{
           backgroundColor: "var(--semantic-surface-canvas)",
           border: "1px solid var(--semantic-border-default)",
@@ -230,7 +294,7 @@ export function CommandPalette({
               setQuery(e.target.value);
               setActiveIdx(0);
             }}
-            placeholder="Search pages, campaigns, patients, or conditions..."
+            placeholder="Search pages, customers, campaigns, or patients..."
             className="w-full bg-transparent outline-none"
             style={{
               color: "var(--semantic-text-strong)",
@@ -249,13 +313,13 @@ export function CommandPalette({
           </kbd>
         </div>
 
-        <div className="max-h-[380px] overflow-y-auto p-1.5">
+        <div className="max-h-[420px] overflow-y-auto p-1.5">
           {results.length === 0 ? (
             <div
               className="py-8 text-center"
               style={{ color: "var(--semantic-text-secondary)" }}
             >
-              No matching pages, campaigns, or patients found.
+              No matching pages, customers, campaigns, or patients found.
             </div>
           ) : (
             results.map((item, idx) => {
@@ -287,15 +351,40 @@ export function CommandPalette({
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       {item.group === "Actions" ? (
-                        <Plus size={14} style={{ color: "var(--semantic-brand-primary)" }} />
+                        <Plus
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
+                      ) : item.group === "Customers" ? (
+                        <Users
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
                       ) : item.group === "Campaigns" ? (
-                        <Megaphone size={14} style={{ color: "var(--semantic-text-secondary)" }} />
+                        <Megaphone
+                          size={14}
+                          style={{ color: "var(--semantic-text-secondary)" }}
+                        />
                       ) : item.group === "Patients" ? (
-                        <UserRound size={14} style={{ color: "var(--primitive-color-teal-dark-1)" }} />
+                        <UserRound
+                          size={14}
+                          style={{ color: "var(--primitive-color-teal-dark-1)" }}
+                        />
+                      ) : item.id === "nav-home" ? (
+                        <Home
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
                       ) : item.id === "nav-medical" ? (
-                        <FileHeart size={14} style={{ color: "var(--semantic-brand-primary)" }} />
+                        <FileHeart
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
                       ) : (
-                        <Compass size={14} style={{ color: "var(--semantic-brand-primary)" }} />
+                        <Compass
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
                       )}
                       <span
                         className="truncate font-medium"
@@ -306,7 +395,7 @@ export function CommandPalette({
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <span
-                        className="max-w-[220px] truncate"
+                        className="max-w-[230px] truncate"
                         style={{
                           color: "var(--semantic-text-secondary)",
                           fontSize: "11px",
@@ -315,7 +404,10 @@ export function CommandPalette({
                         {item.meta}
                       </span>
                       {selected && (
-                        <ArrowRight size={13} style={{ color: "var(--semantic-text-muted)" }} />
+                        <ArrowRight
+                          size={13}
+                          style={{ color: "var(--semantic-text-muted)" }}
+                        />
                       )}
                     </div>
                   </button>

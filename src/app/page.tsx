@@ -8,7 +8,7 @@ export default function RootRedirectPage() {
   const router = useRouter();
 
   useEffect(() => {
-    router.replace("/marketing");
+    router.replace("/home");
   }, [router]);
 
   return (
@@ -16,9 +16,9 @@ export default function RootRedirectPage() {
       className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center"
       style={{ color: "var(--semantic-text-secondary)" }}
     >
-      <p className="m-0 text-[13px]">Redirecting to CoreOps Marketing Dashboard…</p>
+      <p className="m-0 text-[13px]">Redirecting to CoreOps Home Dashboard…</p>
       <Link
-        href="/marketing"
+        href="/home"
         className="tactile-btn px-3.5 py-1.5 text-[12px] font-semibold no-underline"
         style={{
           backgroundColor: "var(--semantic-brand-primary)",
@@ -26,7 +26,7 @@ export default function RootRedirectPage() {
           borderRadius: "var(--primitive-radius-dialog)",
         }}
       >
-        Open Marketing
+        Open Home
       </Link>
     </div>
   );

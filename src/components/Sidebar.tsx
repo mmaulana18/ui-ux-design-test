@@ -45,11 +45,11 @@ interface SidebarProps {
 
 const MAIN_MENU: {
   label: NavSection;
-  href?: "/marketing" | "/medical-report";
+  href?: "/home" | "/marketing" | "/medical-report";
   icon: typeof Home;
   badge?: string;
 }[] = [
-  { label: "Home", icon: Home, badge: "152" },
+  { label: "Home", href: "/home", icon: Home, badge: "152" },
   { label: "Projects", icon: FolderKanban },
   { label: "Marketing", href: "/marketing", icon: Megaphone },
   { label: "Calendar", icon: Calendar },
@@ -76,7 +76,7 @@ export function Sidebar({
 
   const isRouteActive = (href?: string) => {
     if (!href) return false;
-    if (href === "/marketing" && (pathname === "/" || pathname.startsWith("/marketing"))) {
+    if (href === "/home" && (pathname === "/" || pathname.startsWith("/home"))) {
       return true;
     }
     return pathname.startsWith(href);

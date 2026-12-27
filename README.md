@@ -1,26 +1,33 @@
-# CoreOps Unified Dashboard (`/marketing` + `/medical-report`)
+# CoreOps Dashboard
 
-A **100% design-token-driven**, multi-page Next.js (App Router) + TypeScript + Tailwind CSS web application combining **Marketing Analytics** and **Clinical Medical Reporting** inside a shared interactive App Shell.
+Modern 3-page SaaS Operations WebApp built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, powered 100% by **W3C DTCG Design System Tokens** (`primitives`, `semantic`, `typography`, `components`) and 60fps CSS/SVG micro-interactions.
 
-## Routes
+## Pages & Routes
 
 | Route | Workspace | Highlights |
-| --- | --- | --- |
-| `/` | Redirect | Redirects cleanly to `/marketing` |
-| `/marketing` | **Marketing Analytics** | 4 animated KPI cards, 5 interactive hover charts, 10-row Campaigns Table with inline delivery switcher, bulk actions, modal CRUD, and undo toasts |
-| `/medical-report` | **Clinical Medical Report** | Patient profile quick-edit, interactive weekly Steps chart, 3-segment Sleep Score arc gauge, 15–31 Most Active Days calendar with concentric mini rings, animated Daily Activity rings, clinical Alerts with acknowledge/undo, and 12-row Patients Table with inline admission/status switchers & clinical detail drawer |
+|---|---|---|
+| `/` | Root Redirect | Automatically routes to `/home` |
+| **`/home`** | **Home Workspace** | `Recent hires` (team filter & pagination), `Earned so far` (12-month animated track bar chart), `Revenue` (smooth interactive area chart), `Contributions this year` (5×28 interactive heatmap + 4 mini metrics), 4 KPI cards, `Customers Table` (12 rows, inline `Purchase` & `Status` switchers, bulk actions, edit/duplicate/delete + Undo), `+ Create ticket` modal |
+| **`/marketing`** | **Growth & Marketing** | 4 KPI cards, 5 interactive hover charts (`Acquisition Funnel`, `Spend by Channel` semi-circle gauge, `Channel Tabs`, `Ad Spend · ROAS` combo bar+line, `Visitors` multi-series area with legend toggles), `Campaigns Table` (10 rows, inline delivery switcher, bulk actions, Undo), `+ New campaign` modal |
+| **`/medical-report`** | **Clinical Medical Report** | `Patient Profile Card` (quick edit), `Steps` weekly bar chart, `Sleep Score` 3-segment arc gauge, `Most Active Days` interactive calendar (`15–31`) with popover vitals, `Activity` concentric rings, `Important Alerts` with acknowledge feedback, `Patients Table` (12 rows, view drawer, inline status/admission switchers, bulk actions, Undo), `+ File a report` modal |
 
-## Shared Architecture
+## Shared Shell & Interactions
 
-### 1. Design Token System (`src/styles/tokens.css`)
-- **Primitives, Semantic, Typography & Components CSS Variables:** `--primitive-*`, `--semantic-*`, `--typography-*`, and `--component-*` mapped directly from W3C DTCG JSON token collections.
-- **Typography:** Google Font `Inter` loaded via `next/font/google`.
-- **60fps Motion & Accessibility:** Standardized motion curves (`--ease-standard: cubic-bezier(0.2, 0, 0, 1)`, `--duration-fast/base/slow`) with full `@media (prefers-reduced-motion: reduce)` support.
+- **Collapsible Sidebar (`240px ↔ 72px`) + Responsive Mobile Drawer** with active route highlighting (`usePathname()`) and `Home` badge counter (`152`).
+- **Global Command Palette (`⌘K` / `⌘L`):** Instant cross-page navigation (`/home`, `/marketing`, `/medical-report`), quick actions (`+ Create ticket`, `+ New campaign`, `+ File a report`), and unified search across **Customers**, **Campaigns**, and **Patients**.
+- **Notification Bell Popover (`5`):** Per-workspace activity feed with `Mark all read`.
+- **Animated Toast System:** Slide-up feedback with live **`Undo`** support for destructive and inline state changes.
+- **Reduced Motion Support:** Full `@media (prefers-reduced-motion: reduce)` compliance.
 
-### 2. Shared App Shell (`src/components/AppShell.tsx`)
-- **Collapsible Sidebar (`240px ↔ 72px`) + Mobile Slide-Over Drawer:** Real Next.js `<Link>` routing between `/marketing` and `/medical-report` with `usePathname()` active pill state.
-- **Global Command Palette (`⌘K` / `⌘L`):** Jump across pages, trigger quick actions (`Create new campaign`, `File a medical report`), or search both **Campaigns** and **Patients** from anywhere.
-- **Global Toast System:** Animated bottom-right notifications with working `Undo` restoration.
+## Design Token Architecture
+
+All surfaces, typography, borders, radii, spacing, and motion timings are defined in [`src/styles/tokens.css`](src/styles/tokens.css) using semantic CSS custom properties:
+
+- `--primitive-*` — Neutrals, 10-hue color palette, spacing scale (`0px–512px`), radii, icon sizes, control heights (`28px / 32px / 36px`)
+- `--semantic-*` — Surfaces, text hierarchy, borders, brand accent, status tones
+- `--typography-*` — Inter font scale, line heights, weights
+- `--component-*` — Button, input, select, dialog, tooltip, and pill specs
+- `--ease-standard`, `--duration-fast`, `--duration-base`, `--duration-slow` — Motion tokens
 
 ## Getting Started
 
@@ -29,15 +36,13 @@ npm install
 npm run dev
 ```
 
-Open:
-- [http://localhost:3000/marketing](http://localhost:3000/marketing)
-- [http://localhost:3000/medical-report](http://localhost:3000/medical-report)
+Open [http://localhost:3000](http://localhost:3000) (auto-redirects to `/home`).
 
-## Quality Checks & Static Export Build
+### Production Build & Typecheck
 
 ```bash
-npx tsc --noEmit
+npm run typecheck
 npm run build
 ```
 
-Configured with `output: "export"` and `wrangler.jsonc` (`assets.directory: "./out"`) for instant static hosting on Cloudflare Workers or any static CDN.
+Static export output is emitted to `./out`, ready for Cloudflare Workers/Pages, Vercel, or Netlify.
