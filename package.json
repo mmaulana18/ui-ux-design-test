@@ -2,7 +2,7 @@
   "name": "coreops-dashboard",
   "version": "1.0.0",
   "private": true,
-  "description": "CoreOps 3-Page Operations Dashboard — 100% token-driven Next.js App Router web application (/home, /marketing, /medical-report) with interactive charts and 60fps micro-interactions.",
+  "description": "CoreOps 4-Page Operations Dashboard — 100% token-driven Next.js App Router web application (/home, /marketing, /finance, /medical-report) with interactive charts and 60fps micro-interactions.",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",

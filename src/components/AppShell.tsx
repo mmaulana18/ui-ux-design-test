@@ -15,9 +15,10 @@ import { CommandPalette } from "@/components/CommandPalette";
 import { ToastContainer, type ToastItem } from "@/components/ToastContainer";
 import { INITIAL_CUSTOMERS } from "@/data/homeData";
 import { INITIAL_CAMPAIGNS } from "@/data/marketingData";
+import { INITIAL_TRANSACTIONS } from "@/data/financeData";
 import { INITIAL_PATIENTS } from "@/data/medicalData";
 
-export type AppRoute = "/home" | "/marketing" | "/medical-report";
+export type AppRoute = "/home" | "/marketing" | "/finance" | "/medical-report";
 
 interface AppShellContextValue {
   pushToast: (
@@ -135,7 +136,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           onOpenSearch={() => setCmdOpen(true)}
           onPreviewSection={(label) =>
             pushToast(
-              `${label} workspace preview — live pages: Home, Marketing & Medical Report`,
+              `${label} preview — live workspaces: Home, Marketing, Finance & Medical Report`,
               { tone: "info" }
             )
           }
@@ -153,6 +154,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         onClose={() => setCmdOpen(false)}
         customers={INITIAL_CUSTOMERS}
         campaigns={INITIAL_CAMPAIGNS}
+        transactions={INITIAL_TRANSACTIONS}
         patients={INITIAL_PATIENTS}
         onNavigate={(route) => router.push(route)}
         onSelectCustomer={(cust) => {
@@ -163,12 +165,17 @@ export function AppShell({ children }: { children: ReactNode }) {
           setPendingSearch({ route: "/marketing", query: cmp.name });
           if (pathname !== "/marketing") router.push("/marketing");
         }}
+        onSelectTransaction={(tx) => {
+          setPendingSearch({ route: "/finance", query: tx.name });
+          if (pathname !== "/finance") router.push("/finance");
+        }}
         onSelectPatient={(pat) => {
           setPendingSearch({ route: "/medical-report", query: pat.name });
           if (pathname !== "/medical-report") router.push("/medical-report");
         }}
         onNewTicket={() => triggerRouteNewAction("/home")}
         onNewCampaign={() => triggerRouteNewAction("/marketing")}
+        onNewTransaction={() => triggerRouteNewAction("/finance")}
         onNewReport={() => triggerRouteNewAction("/medical-report")}
       />
 

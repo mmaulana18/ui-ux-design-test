@@ -45,7 +45,7 @@ interface SidebarProps {
 
 const MAIN_MENU: {
   label: NavSection;
-  href?: "/home" | "/marketing" | "/medical-report";
+  href?: "/home" | "/marketing" | "/finance" | "/medical-report";
   icon: typeof Home;
   badge?: string;
 }[] = [
@@ -53,7 +53,7 @@ const MAIN_MENU: {
   { label: "Projects", icon: FolderKanban },
   { label: "Marketing", href: "/marketing", icon: Megaphone },
   { label: "Calendar", icon: Calendar },
-  { label: "Finance", icon: Wallet },
+  { label: "Finance", href: "/finance", icon: Wallet },
   { label: "Medical Report", href: "/medical-report", icon: FileHeart },
   { label: "Profile", icon: User },
 ];

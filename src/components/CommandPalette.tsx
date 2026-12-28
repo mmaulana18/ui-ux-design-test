@@ -5,17 +5,21 @@ import {
   Search,
   Home,
   Megaphone,
+  Wallet,
   FileHeart,
   ArrowRight,
   Plus,
   Compass,
   UserRound,
   Users,
+  Receipt,
 } from "lucide-react";
 import type { AppRoute } from "@/components/AppShell";
 import type { CustomerRecord } from "@/data/homeData";
 import { formatDotPrice } from "@/data/homeData";
 import type { Campaign } from "@/data/marketingData";
+import type { TransactionRecord } from "@/data/financeData";
+import { formatTxAmount } from "@/data/financeData";
 import type { PatientRecord } from "@/data/medicalData";
 
 interface CommandPaletteProps {
@@ -23,13 +27,16 @@ interface CommandPaletteProps {
   onClose: () => void;
   customers: CustomerRecord[];
   campaigns: Campaign[];
+  transactions: TransactionRecord[];
   patients: PatientRecord[];
   onNavigate: (route: AppRoute) => void;
   onSelectCustomer: (customer: CustomerRecord) => void;
   onSelectCampaign: (campaign: Campaign) => void;
+  onSelectTransaction: (transaction: TransactionRecord) => void;
   onSelectPatient: (patient: PatientRecord) => void;
   onNewTicket: () => void;
   onNewCampaign: () => void;
+  onNewTransaction: () => void;
   onNewReport: () => void;
 }
 
@@ -38,13 +45,16 @@ export function CommandPalette({
   onClose,
   customers,
   campaigns,
+  transactions,
   patients,
   onNavigate,
   onSelectCustomer,
   onSelectCampaign,
+  onSelectTransaction,
   onSelectPatient,
   onNewTicket,
   onNewCampaign,
+  onNewTransaction,
   onNewReport,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
@@ -63,7 +73,13 @@ export function CommandPalette({
     const q = query.trim().toLowerCase();
     const items: {
       id: string;
-      group: "Navigation" | "Actions" | "Customers" | "Campaigns" | "Patients";
+      group:
+        | "Navigation"
+        | "Actions"
+        | "Customers"
+        | "Campaigns"
+        | "Transactions"
+        | "Patients";
       label: string;
       meta: string;
       run: () => void;
@@ -90,6 +106,19 @@ export function CommandPalette({
         meta: "/marketing",
         run: () => {
           onNavigate("/marketing");
+          onClose();
+        },
+      });
+    }
+
+    if (!q || "finance treasury cash flow portfolio transactions".includes(q)) {
+      items.push({
+        id: "nav-finance",
+        group: "Navigation",
+        label: "Go to Finance Dashboard",
+        meta: "/finance",
+        run: () => {
+          onNavigate("/finance");
           onClose();
         },
       });
@@ -134,6 +163,19 @@ export function CommandPalette({
       });
     }
 
+    if (!q || "add transaction expense income finance".includes(q)) {
+      items.push({
+        id: "action-new-transaction",
+        group: "Actions",
+        label: "Add financial transaction",
+        meta: "Finance",
+        run: () => {
+          onClose();
+          onNewTransaction();
+        },
+      });
+    }
+
     if (!q || "file report new patient clinical add".includes(q)) {
       items.push({
         id: "action-new-report",
@@ -153,11 +195,9 @@ export function CommandPalette({
           !q ||
           c.name.toLowerCase().includes(q) ||
           c.purchase.toLowerCase().includes(q) ||
-          c.status.toLowerCase().includes(q) ||
-          c.product.toLowerCase().includes(q) ||
-          c.region.toLowerCase().includes(q)
+          c.status.toLowerCase().includes(q)
       )
-      .slice(0, q ? 5 : 3)
+      .slice(0, q ? 4 : 2)
       .forEach((c) => {
         items.push({
           id: c.id,
@@ -179,7 +219,7 @@ export function CommandPalette({
           c.channel.toLowerCase().includes(q) ||
           c.objective.toLowerCase().includes(q)
       )
-      .slice(0, q ? 5 : 3)
+      .slice(0, q ? 4 : 2)
       .forEach((c) => {
         items.push({
           id: c.id,
@@ -193,16 +233,37 @@ export function CommandPalette({
         });
       });
 
+    transactions
+      .filter(
+        (t) =>
+          !q ||
+          t.name.toLowerCase().includes(q) ||
+          t.account.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q)
+      )
+      .slice(0, q ? 5 : 3)
+      .forEach((t) => {
+        items.push({
+          id: t.id,
+          group: "Transactions",
+          label: t.name,
+          meta: `${t.account} · ${t.category} · ${formatTxAmount(t.amount)}`,
+          run: () => {
+            onSelectTransaction(t);
+            onClose();
+          },
+        });
+      });
+
     patients
       .filter(
         (p) =>
           !q ||
           p.name.toLowerCase().includes(q) ||
           p.status.toLowerCase().includes(q) ||
-          p.admission.toLowerCase().includes(q) ||
           p.conditions.some((cond) => cond.toLowerCase().includes(q))
       )
-      .slice(0, q ? 5 : 3)
+      .slice(0, q ? 4 : 2)
       .forEach((p) => {
         items.push({
           id: p.id,
@@ -221,14 +282,17 @@ export function CommandPalette({
     query,
     customers,
     campaigns,
+    transactions,
     patients,
     onClose,
     onNavigate,
     onNewTicket,
     onNewCampaign,
+    onNewTransaction,
     onNewReport,
     onSelectCustomer,
     onSelectCampaign,
+    onSelectTransaction,
     onSelectPatient,
   ]);
 
@@ -294,7 +358,7 @@ export function CommandPalette({
               setQuery(e.target.value);
               setActiveIdx(0);
             }}
-            placeholder="Search pages, customers, campaigns, or patients..."
+            placeholder="Search pages, customers, campaigns, transactions, or patients..."
             className="w-full bg-transparent outline-none"
             style={{
               color: "var(--semantic-text-strong)",
@@ -313,13 +377,14 @@ export function CommandPalette({
           </kbd>
         </div>
 
-        <div className="max-h-[420px] overflow-y-auto p-1.5">
+        <div className="max-h-[430px] overflow-y-auto p-1.5">
           {results.length === 0 ? (
             <div
               className="py-8 text-center"
               style={{ color: "var(--semantic-text-secondary)" }}
             >
-              No matching pages, customers, campaigns, or patients found.
+              No matching pages, customers, campaigns, transactions, or patients
+              found.
             </div>
           ) : (
             results.map((item, idx) => {
@@ -365,6 +430,11 @@ export function CommandPalette({
                           size={14}
                           style={{ color: "var(--semantic-text-secondary)" }}
                         />
+                      ) : item.group === "Transactions" ? (
+                        <Receipt
+                          size={14}
+                          style={{ color: "var(--primitive-color-teal-dark-1)" }}
+                        />
                       ) : item.group === "Patients" ? (
                         <UserRound
                           size={14}
@@ -372,6 +442,11 @@ export function CommandPalette({
                         />
                       ) : item.id === "nav-home" ? (
                         <Home
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
+                      ) : item.id === "nav-finance" ? (
+                        <Wallet
                           size={14}
                           style={{ color: "var(--semantic-brand-primary)" }}
                         />

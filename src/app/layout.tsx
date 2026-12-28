@@ -11,9 +11,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "CoreOps — Unified 3-Page Operations Dashboard",
+  title: "CoreOps — Unified 4-Page Operations Dashboard",
   description:
-    "Token-driven 3-page CoreOps dashboard featuring Home Workspace (/home), Marketing Analytics (/marketing), and Clinical Medical Report (/medical-report).",
+    "Token-driven 4-page CoreOps dashboard featuring Home (/home), Marketing (/marketing), Finance (/finance), and Medical Report (/medical-report).",
 };
 
 export default function RootLayout({
