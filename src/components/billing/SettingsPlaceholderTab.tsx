@@ -14,6 +14,7 @@ import type { SettingsTab } from "@/data/billingData";
 interface SettingsPlaceholderTabProps {
   tab: Exclude<SettingsTab, "Billing">;
   onReturnToBilling: () => void;
+  returnLabel?: string;
   onAction: (message: string) => void;
 }
 
@@ -88,6 +89,7 @@ const TAB_CONFIG: Record<
 export function SettingsPlaceholderTab({
   tab,
   onReturnToBilling,
+  returnLabel = "Back to Billing",
   onAction,
 }: SettingsPlaceholderTabProps) {
   const cfg = TAB_CONFIG[tab];
@@ -145,7 +147,7 @@ export function SettingsPlaceholderTab({
             }}
           >
             <ArrowLeft size={14} />
-            <span>Back to Billing</span>
+            <span>{returnLabel}</span>
           </button>
 
           <button

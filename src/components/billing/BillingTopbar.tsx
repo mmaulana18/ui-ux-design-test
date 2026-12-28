@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Menu, Download, ChevronRight, Loader2 } from "lucide-react";
 import { SETTINGS_TABS, type SettingsTab } from "@/data/billingData";
 
@@ -108,6 +109,45 @@ export function BillingTopbar({
       >
         {SETTINGS_TABS.map((tab) => {
           const isActive = activeTab === tab;
+          const tabStyle = {
+            color: isActive
+              ? "var(--semantic-brand-primary)"
+              : "var(--semantic-text-secondary)",
+            fontSize: "var(--typography-text-single-line-default-size)",
+            fontWeight: isActive
+              ? "var(--typography-font-weight-semibold)"
+              : "var(--typography-font-weight-medium)",
+          };
+          const underline = (
+            <span
+              className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] transition-all"
+              style={{
+                backgroundColor: isActive
+                  ? "var(--semantic-brand-primary)"
+                  : "transparent",
+                transitionDuration: "var(--duration-fast)",
+                transitionTimingFunction: "var(--ease-standard)",
+                transform: isActive ? "scaleX(1)" : "scaleX(0)",
+              }}
+            />
+          );
+
+          if (tab === "Integrations") {
+            return (
+              <Link
+                key={tab}
+                href="/team/integrations"
+                role="tab"
+                aria-selected={isActive}
+                className="tactile-btn relative shrink-0 pb-2.5 pt-1 cursor-pointer hover:text-[var(--semantic-text-strong)]"
+                style={tabStyle}
+              >
+                {tab}
+                {underline}
+              </Link>
+            );
+          }
+
           return (
             <button
               key={tab}
@@ -116,28 +156,10 @@ export function BillingTopbar({
               aria-selected={isActive}
               onClick={() => onSelectTab(tab)}
               className="tactile-btn relative shrink-0 pb-2.5 pt-1 cursor-pointer hover:text-[var(--semantic-text-strong)]"
-              style={{
-                color: isActive
-                  ? "var(--semantic-brand-primary)"
-                  : "var(--semantic-text-secondary)",
-                fontSize: "var(--typography-text-single-line-default-size)",
-                fontWeight: isActive
-                  ? "var(--typography-font-weight-semibold)"
-                  : "var(--typography-font-weight-medium)",
-              }}
+              style={tabStyle}
             >
               {tab}
-              <span
-                className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] transition-all"
-                style={{
-                  backgroundColor: isActive
-                    ? "var(--semantic-brand-primary)"
-                    : "transparent",
-                  transitionDuration: "var(--duration-fast)",
-                  transitionTimingFunction: "var(--ease-standard)",
-                  transform: isActive ? "scaleX(1)" : "scaleX(0)",
-                }}
-              />
+              {underline}
             </button>
           );
         })}

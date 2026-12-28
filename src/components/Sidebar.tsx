@@ -91,13 +91,13 @@ const CHAT_MENU: {
 
 const TEAM_MENU: {
   label: NavSection;
-  href?: "/team/billing";
+  href?: "/team/billing" | "/team/integrations";
   icon: typeof CreditCard;
 }[] = [
   { label: "Billing", href: "/team/billing", icon: CreditCard },
   { label: "People", icon: Users },
   { label: "Company", icon: Building2 },
-  { label: "Integrations", icon: Blocks },
+  { label: "Integrations", href: "/team/integrations", icon: Blocks },
   { label: "Notifications", icon: Bell },
   { label: "Account", icon: ShieldCheck },
 ];

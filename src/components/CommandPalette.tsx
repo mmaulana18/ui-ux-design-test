@@ -9,6 +9,8 @@ import {
   FileHeart,
   CreditCard,
   MessageSquare,
+  Blocks,
+  KeyRound,
   ArrowRight,
   Plus,
   Compass,
@@ -27,6 +29,7 @@ import type { PatientRecord } from "@/data/medicalData";
 import type { InvoiceRecord } from "@/data/billingData";
 import { formatEuro } from "@/data/billingData";
 import type { ChatThread } from "@/data/chatData";
+import type { ApiKeyRecord, IntegrationApp } from "@/data/integrationsData";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -37,6 +40,8 @@ interface CommandPaletteProps {
   patients: PatientRecord[];
   invoices: InvoiceRecord[];
   chatThreads: ChatThread[];
+  apps: IntegrationApp[];
+  apiKeys: ApiKeyRecord[];
   onNavigate: (route: AppRoute) => void;
   onSelectCustomer: (customer: CustomerRecord) => void;
   onSelectCampaign: (campaign: Campaign) => void;
@@ -44,11 +49,14 @@ interface CommandPaletteProps {
   onSelectPatient: (patient: PatientRecord) => void;
   onSelectInvoice: (invoice: InvoiceRecord) => void;
   onSelectChatThread: (thread: ChatThread) => void;
+  onSelectApp: (app: IntegrationApp) => void;
+  onSelectApiKey: (key: ApiKeyRecord) => void;
   onNewTicket: () => void;
   onNewCampaign: () => void;
   onNewTransaction: () => void;
   onNewReport: () => void;
   onBuyCredits: () => void;
+  onCreateApiKey: () => void;
   onNewMessage: () => void;
 }
 
@@ -61,6 +69,8 @@ export function CommandPalette({
   patients,
   invoices,
   chatThreads,
+  apps,
+  apiKeys,
   onNavigate,
   onSelectCustomer,
   onSelectCampaign,
@@ -68,11 +78,14 @@ export function CommandPalette({
   onSelectPatient,
   onSelectInvoice,
   onSelectChatThread,
+  onSelectApp,
+  onSelectApiKey,
   onNewTicket,
   onNewCampaign,
   onNewTransaction,
   onNewReport,
   onBuyCredits,
+  onCreateApiKey,
   onNewMessage,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
@@ -94,6 +107,8 @@ export function CommandPalette({
       group:
         | "Navigation"
         | "Actions"
+        | "Apps"
+        | "API Keys"
         | "Chat Threads"
         | "Invoices"
         | "Customers"
@@ -170,6 +185,19 @@ export function CommandPalette({
       });
     }
 
+    if (!q || "team integrations apps api keys webhooks slack github okta".includes(q)) {
+      items.push({
+        id: "nav-integrations",
+        group: "Navigation",
+        label: "Go to Team Integrations",
+        meta: "/team/integrations",
+        run: () => {
+          onNavigate("/team/integrations");
+          onClose();
+        },
+      });
+    }
+
     if (!q || "chat messages direct channels livia saris".includes(q)) {
       items.push({
         id: "nav-chat",
@@ -192,6 +220,19 @@ export function CommandPalette({
         run: () => {
           onClose();
           onNewMessage();
+        },
+      });
+    }
+
+    if (!q || "create api key token integrations core_live".includes(q)) {
+      items.push({
+        id: "action-create-api-key",
+        group: "Actions",
+        label: "Create API key",
+        meta: "Team Integrations",
+        run: () => {
+          onClose();
+          onCreateApiKey();
         },
       });
     }
@@ -260,6 +301,50 @@ export function CommandPalette({
         },
       });
     }
+
+    apps
+      .filter(
+        (a) =>
+          !q ||
+          a.name.toLowerCase().includes(q) ||
+          a.category.toLowerCase().includes(q) ||
+          a.description.toLowerCase().includes(q)
+      )
+      .slice(0, q ? 5 : 3)
+      .forEach((a) => {
+        items.push({
+          id: a.id,
+          group: "Apps",
+          label: a.name,
+          meta: `${a.category} · ${a.connected ? "Connected" : "Available"}`,
+          run: () => {
+            onSelectApp(a);
+            onClose();
+          },
+        });
+      });
+
+    apiKeys
+      .filter(
+        (k) =>
+          !q ||
+          k.name.toLowerCase().includes(q) ||
+          k.keyMask.toLowerCase().includes(q) ||
+          k.scopes.some((s) => s.toLowerCase().includes(q))
+      )
+      .slice(0, q ? 4 : 2)
+      .forEach((k) => {
+        items.push({
+          id: k.id,
+          group: "API Keys",
+          label: k.name,
+          meta: `${k.keyMask} · ${k.scopes.join(", ")}`,
+          run: () => {
+            onSelectApiKey(k);
+            onClose();
+          },
+        });
+      });
 
     chatThreads
       .filter(
@@ -402,6 +487,8 @@ export function CommandPalette({
     patients,
     invoices,
     chatThreads,
+    apps,
+    apiKeys,
     onClose,
     onNavigate,
     onNewTicket,
@@ -409,6 +496,7 @@ export function CommandPalette({
     onNewTransaction,
     onNewReport,
     onBuyCredits,
+    onCreateApiKey,
     onNewMessage,
     onSelectCustomer,
     onSelectCampaign,
@@ -416,6 +504,8 @@ export function CommandPalette({
     onSelectPatient,
     onSelectInvoice,
     onSelectChatThread,
+    onSelectApp,
+    onSelectApiKey,
   ]);
 
   useEffect(() => {
@@ -480,7 +570,7 @@ export function CommandPalette({
               setQuery(e.target.value);
               setActiveIdx(0);
             }}
-            placeholder="Search 6 pages, chat threads, invoices (INV-2080), customers, or patients..."
+            placeholder="Search 7 pages, apps, API keys, invoices, chat threads, or patients..."
             className="w-full bg-transparent outline-none"
             style={{
               color: "var(--semantic-text-strong)",
@@ -542,6 +632,16 @@ export function CommandPalette({
                           size={14}
                           style={{ color: "var(--semantic-brand-primary)" }}
                         />
+                      ) : item.group === "Apps" ? (
+                        <Blocks
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
+                      ) : item.group === "API Keys" ? (
+                        <KeyRound
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
                       ) : item.group === "Chat Threads" ? (
                         <MessageSquare
                           size={14}
@@ -589,6 +689,11 @@ export function CommandPalette({
                         />
                       ) : item.id === "nav-billing" ? (
                         <CreditCard
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
+                      ) : item.id === "nav-integrations" ? (
+                        <Blocks
                           size={14}
                           style={{ color: "var(--semantic-brand-primary)" }}
                         />

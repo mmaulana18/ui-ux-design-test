@@ -18,6 +18,7 @@ import { INITIAL_CAMPAIGNS } from "@/data/marketingData";
 import { INITIAL_TRANSACTIONS } from "@/data/financeData";
 import { INITIAL_PATIENTS } from "@/data/medicalData";
 import { INITIAL_INVOICES } from "@/data/billingData";
+import { INITIAL_API_KEYS, INITIAL_APPS } from "@/data/integrationsData";
 import {
   INITIAL_CHAT_THREADS,
   type ChatSidebarFilter,
@@ -29,6 +30,7 @@ export type AppRoute =
   | "/finance"
   | "/medical-report"
   | "/team/billing"
+  | "/team/integrations"
   | "/chat";
 
 interface AppShellContextValue {
@@ -159,7 +161,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           }}
           onPreviewSection={(label) =>
             pushToast(
-              `${label} preview — live modules: Home, Marketing, Finance, Medical Report, Team Billing & Chat`,
+              `${label} preview — live modules: Home, Marketing, Finance, Medical Report, Chat, Team Billing & Team Integrations`,
               { tone: "info" }
             )
           }
@@ -181,6 +183,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         patients={INITIAL_PATIENTS}
         invoices={INITIAL_INVOICES}
         chatThreads={INITIAL_CHAT_THREADS}
+        apps={INITIAL_APPS}
+        apiKeys={INITIAL_API_KEYS}
         onNavigate={(route) => router.push(route)}
         onSelectCustomer={(cust) => {
           setPendingSearch({ route: "/home", query: cust.name });
@@ -207,11 +211,20 @@ export function AppShell({ children }: { children: ReactNode }) {
           setPendingSearch({ route: "/chat", query: thread.name });
           if (pathname !== "/chat") router.push("/chat");
         }}
+        onSelectApp={(app) => {
+          setPendingSearch({ route: "/team/integrations", query: app.name });
+          if (pathname !== "/team/integrations") router.push("/team/integrations");
+        }}
+        onSelectApiKey={(key) => {
+          setPendingSearch({ route: "/team/integrations", query: key.name });
+          if (pathname !== "/team/integrations") router.push("/team/integrations");
+        }}
         onNewTicket={() => triggerRouteNewAction("/home")}
         onNewCampaign={() => triggerRouteNewAction("/marketing")}
         onNewTransaction={() => triggerRouteNewAction("/finance")}
         onNewReport={() => triggerRouteNewAction("/medical-report")}
         onBuyCredits={() => triggerRouteNewAction("/team/billing")}
+        onCreateApiKey={() => triggerRouteNewAction("/team/integrations")}
         onNewMessage={() => triggerRouteNewAction("/chat")}
       />
 
