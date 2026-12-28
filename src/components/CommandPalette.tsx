@@ -7,12 +7,14 @@ import {
   Megaphone,
   Wallet,
   FileHeart,
+  CreditCard,
   ArrowRight,
   Plus,
   Compass,
   UserRound,
   Users,
   Receipt,
+  FileText,
 } from "lucide-react";
 import type { AppRoute } from "@/components/AppShell";
 import type { CustomerRecord } from "@/data/homeData";
@@ -21,6 +23,8 @@ import type { Campaign } from "@/data/marketingData";
 import type { TransactionRecord } from "@/data/financeData";
 import { formatTxAmount } from "@/data/financeData";
 import type { PatientRecord } from "@/data/medicalData";
+import type { InvoiceRecord } from "@/data/billingData";
+import { formatEuro } from "@/data/billingData";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -29,15 +33,18 @@ interface CommandPaletteProps {
   campaigns: Campaign[];
   transactions: TransactionRecord[];
   patients: PatientRecord[];
+  invoices: InvoiceRecord[];
   onNavigate: (route: AppRoute) => void;
   onSelectCustomer: (customer: CustomerRecord) => void;
   onSelectCampaign: (campaign: Campaign) => void;
   onSelectTransaction: (transaction: TransactionRecord) => void;
   onSelectPatient: (patient: PatientRecord) => void;
+  onSelectInvoice: (invoice: InvoiceRecord) => void;
   onNewTicket: () => void;
   onNewCampaign: () => void;
   onNewTransaction: () => void;
   onNewReport: () => void;
+  onBuyCredits: () => void;
 }
 
 export function CommandPalette({
@@ -47,15 +54,18 @@ export function CommandPalette({
   campaigns,
   transactions,
   patients,
+  invoices,
   onNavigate,
   onSelectCustomer,
   onSelectCampaign,
   onSelectTransaction,
   onSelectPatient,
+  onSelectInvoice,
   onNewTicket,
   onNewCampaign,
   onNewTransaction,
   onNewReport,
+  onBuyCredits,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
@@ -79,7 +89,8 @@ export function CommandPalette({
         | "Customers"
         | "Campaigns"
         | "Transactions"
-        | "Patients";
+        | "Patients"
+        | "Invoices";
       label: string;
       meta: string;
       run: () => void;
@@ -137,6 +148,19 @@ export function CommandPalette({
       });
     }
 
+    if (!q || "team billing settings plan credits invoices payment".includes(q)) {
+      items.push({
+        id: "nav-billing",
+        group: "Navigation",
+        label: "Go to Team Billing & Settings",
+        meta: "/team/billing",
+        run: () => {
+          onNavigate("/team/billing");
+          onClose();
+        },
+      });
+    }
+
     if (!q || "create ticket customer order add home".includes(q)) {
       items.push({
         id: "action-new-ticket",
@@ -188,6 +212,41 @@ export function CommandPalette({
         },
       });
     }
+
+    if (!q || "buy credits top up billing ai credits".includes(q)) {
+      items.push({
+        id: "action-buy-credits",
+        group: "Actions",
+        label: "Buy AI credit pack",
+        meta: "Team Billing",
+        run: () => {
+          onClose();
+          onBuyCredits();
+        },
+      });
+    }
+
+    invoices
+      .filter(
+        (inv) =>
+          !q ||
+          inv.invoiceNumber.toLowerCase().includes(q) ||
+          inv.description.toLowerCase().includes(q) ||
+          inv.status.toLowerCase().includes(q)
+      )
+      .slice(0, q ? 5 : 3)
+      .forEach((inv) => {
+        items.push({
+          id: inv.id,
+          group: "Invoices",
+          label: inv.invoiceNumber,
+          meta: `${inv.description} · ${inv.status} · ${formatEuro(inv.amount)}`,
+          run: () => {
+            onSelectInvoice(inv);
+            onClose();
+          },
+        });
+      });
 
     customers
       .filter(
@@ -241,7 +300,7 @@ export function CommandPalette({
           t.account.toLowerCase().includes(q) ||
           t.category.toLowerCase().includes(q)
       )
-      .slice(0, q ? 5 : 3)
+      .slice(0, q ? 4 : 2)
       .forEach((t) => {
         items.push({
           id: t.id,
@@ -284,16 +343,19 @@ export function CommandPalette({
     campaigns,
     transactions,
     patients,
+    invoices,
     onClose,
     onNavigate,
     onNewTicket,
     onNewCampaign,
     onNewTransaction,
     onNewReport,
+    onBuyCredits,
     onSelectCustomer,
     onSelectCampaign,
     onSelectTransaction,
     onSelectPatient,
+    onSelectInvoice,
   ]);
 
   useEffect(() => {
@@ -358,7 +420,7 @@ export function CommandPalette({
               setQuery(e.target.value);
               setActiveIdx(0);
             }}
-            placeholder="Search pages, customers, campaigns, transactions, or patients..."
+            placeholder="Search pages, invoices (INV-2080), customers, campaigns, or patients..."
             className="w-full bg-transparent outline-none"
             style={{
               color: "var(--semantic-text-strong)",
@@ -383,8 +445,8 @@ export function CommandPalette({
               className="py-8 text-center"
               style={{ color: "var(--semantic-text-secondary)" }}
             >
-              No matching pages, customers, campaigns, transactions, or patients
-              found.
+              No matching pages, invoices, customers, campaigns, transactions,
+              or patients found.
             </div>
           ) : (
             results.map((item, idx) => {
@@ -420,6 +482,11 @@ export function CommandPalette({
                           size={14}
                           style={{ color: "var(--semantic-brand-primary)" }}
                         />
+                      ) : item.group === "Invoices" ? (
+                        <FileText
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
                       ) : item.group === "Customers" ? (
                         <Users
                           size={14}
@@ -452,6 +519,11 @@ export function CommandPalette({
                         />
                       ) : item.id === "nav-medical" ? (
                         <FileHeart
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
+                      ) : item.id === "nav-billing" ? (
+                        <CreditCard
                           size={14}
                           style={{ color: "var(--semantic-brand-primary)" }}
                         />

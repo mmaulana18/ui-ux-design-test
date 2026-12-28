@@ -1,34 +1,24 @@
-# CoreOps Dashboard
+# CoreOps — 5-Page Interactive SaaS Dashboard
 
-Modern 4-page SaaS Operations WebApp built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, powered 100% by **W3C DTCG Design System Tokens** (`primitives`, `semantic`, `typography`, `components`) and 60fps CSS/SVG micro-interactions.
+A modern, 100% design-token-driven **5-page SaaS WebApp** built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, implemented directly from audited Figma designs and W3C DTCG design tokens.
 
-## Pages & Routes
+## Routes & Modules
 
-| Route | Workspace | Highlights |
+| Route | Module | Highlights |
 |---|---|---|
-| `/` | Root Redirect | Automatically routes to `/home` |
-| **`/home`** | **Home Workspace** | `Recent hires` (team filter & pagination), `Earned so far` (12-month animated track bar chart), `Revenue` (smooth interactive area chart), `Contributions this year` (5×28 interactive heatmap + 4 mini metrics), 4 KPI cards, `Customers Table` (12 rows, inline `Purchase` & `Status` switchers, bulk actions, edit/duplicate/delete + Undo), `+ Create ticket` modal |
-| **`/marketing`** | **Growth & Marketing** | 4 KPI cards, 5 interactive hover charts (`Acquisition Funnel`, `Spend by Channel` semi-circle gauge, `Channel Tabs`, `Ad Spend · ROAS` combo bar+line, `Visitors` multi-series area with legend toggles), `Campaigns Table` (10 rows, inline delivery switcher, bulk actions, Undo), `+ New campaign` modal |
-| **`/finance`** | **Treasury & Finance** | 4 KPI cards (`Total balance`, `Income`, `Expenses`, `Invested`), interactive `Cash flow` Sankey diagram (3 income sources → 7 spending/savings allocations with hover path highlighting & tooltips), `Spending by category` 5-ring concentric chart, `Portfolio` return-vs-risk bubble scatter with clickable legend filters, `Daily spending` 7×12 blue heatmap, `Transactions Table` (10 rows, inline `Account` switcher, bulk actions, edit/duplicate/delete + Undo), `+ Add transaction` modal |
-| **`/medical-report`** | **Clinical Medical Report** | `Patient Profile Card` (quick edit), `Steps` weekly bar chart, `Sleep Score` 3-segment arc gauge, `Most Active Days` interactive calendar (`15–31`) with popover vitals, `Activity` concentric rings, `Important Alerts` with acknowledge feedback, `Patients Table` (12 rows, view drawer, inline status/admission switchers, bulk actions, Undo), `+ File a report` modal |
+| `/` | Entry Redirect | Redirects cleanly to `/home` |
+| `/home` | **Home Dashboard** | `Recent hires` team filter & pagination, `Earned so far` interactive bar chart, `Revenue` area chart with crosshair, `Contributions` interactive heatmap, 4 KPI cards, and editable `Customers Table` |
+| `/marketing` | **Marketing Dashboard** | 4 KPI cards, `Acquisition Funnel` with conversion tooltips, `Spend by Channel` semi-circle gauge, `Channel Tabs` animated bars, `Ad Spend · ROAS` combo bar+line chart, `Visitors` multi-series area chart, and `Campaigns Table` |
+| `/finance` | **Finance Dashboard** | 4 KPI cards, interactive `Cash flow` Bezier Sankey diagram, `Spending by category` concentric rings, `Portfolio` scatter/bubble chart, `Daily spending` 7×12 heatmap, and `Transactions Table` |
+| `/medical-report` | **Medical Report Dashboard** | `Patient Profile` quick-edit card, `Steps` weekly bar chart, `Sleep Score` 3-segment gauge, `Most Active Days` interactive calendar, `Activity` concentric rings, `Important Alerts`, and `Patients Table` |
+| `/team/billing` | **Team Billing & Settings** | Interactive `INV-2080` failed-payment recovery banner, `Current plan` switcher modal, `Next invoice` live calculator, `Usage this cycle` 48-tick segmented meter with `+ Buy credits` modal, `AI CREDITS` (`By model` / `By member`) animated bars, `Payment method` toggles, editable `Billing details`, and sortable/filterable `Invoices Table` |
 
-## Shared Shell & Interactions
+## Shared Architecture
 
-- **Collapsible Sidebar (`240px ↔ 72px`) + Responsive Mobile Drawer** with active route highlighting (`usePathname()`) and `Home` badge counter (`152`).
-- **Global Command Palette (`⌘K` / `⌘L`):** Instant cross-page navigation (`/home`, `/marketing`, `/finance`, `/medical-report`), quick actions (`+ Create ticket`, `+ New campaign`, `+ Add transaction`, `+ File a report`), and unified search across **Customers**, **Campaigns**, **Transactions**, and **Patients**.
-- **Notification Bell Popover (`5`):** Per-workspace activity feed with `Mark all read` and `Escape` dismissal.
-- **Animated Toast System:** Slide-up feedback with live **`Undo`** support for destructive and inline state changes.
-- **Reduced Motion Support:** Full `@media (prefers-reduced-motion: reduce)` compliance.
-
-## Design Token Architecture
-
-All surfaces, typography, borders, radii, spacing, and motion timings are defined in [`src/styles/tokens.css`](src/styles/tokens.css) using semantic CSS custom properties:
-
-- `--primitive-*` — Neutrals, 10-hue color palette, spacing scale (`0px–512px`), radii, icon sizes, control heights (`28px / 32px / 36px`)
-- `--semantic-*` — Surfaces, text hierarchy, borders, brand accent, status tones
-- `--typography-*` — Inter font scale, line heights, weights
-- `--component-*` — Button, input, select, dialog, tooltip, and pill specs
-- `--ease-standard`, `--duration-fast`, `--duration-base`, `--duration-slow` — Motion tokens
+- **100% Design Token Driven (`src/styles/tokens.css`)**: Primitives, semantic surfaces/text/borders/status tokens, typography scale (`Inter` via `next/font/google`), component sizing tokens, and 60fps motion curves (`--ease-standard`, `--duration-fast/base/slow`, `prefers-reduced-motion`).
+- **Dual-Mode Shared App Shell (`src/components/AppShell.tsx` & `Sidebar.tsx`)**: Top Rail Switcher (`Home | Chat | Team`) dynamically swaps Workspace and Team navigation menus, with collapsible desktop sidebar (`240px <-> 72px`) and mobile slide-over drawer.
+- **Global Command Palette (`⌘K` / `⌘L`)**: Instant cross-page navigation, quick actions, and live search across **Customers**, **Campaigns**, **Transactions**, **Patients**, and **Invoices (`INV-2080`, etc.)**.
+- **Animated Toast System**: Slide-up notifications with working **Undo** support on destructive actions.
 
 ## Getting Started
 
@@ -37,13 +27,11 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) (auto-redirects to `/home`).
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Production Build & Typecheck
+## Verification Commands
 
 ```bash
-npm run typecheck
+npx tsc --noEmit
 npm run build
 ```
-
-Static export output is emitted to `./out`, ready for Cloudflare Workers/Pages, Vercel, or Netlify.

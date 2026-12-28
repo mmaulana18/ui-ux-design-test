@@ -17,8 +17,14 @@ import { INITIAL_CUSTOMERS } from "@/data/homeData";
 import { INITIAL_CAMPAIGNS } from "@/data/marketingData";
 import { INITIAL_TRANSACTIONS } from "@/data/financeData";
 import { INITIAL_PATIENTS } from "@/data/medicalData";
+import { INITIAL_INVOICES } from "@/data/billingData";
 
-export type AppRoute = "/home" | "/marketing" | "/finance" | "/medical-report";
+export type AppRoute =
+  | "/home"
+  | "/marketing"
+  | "/finance"
+  | "/medical-report"
+  | "/team/billing";
 
 interface AppShellContextValue {
   pushToast: (
@@ -134,12 +140,19 @@ export function AppShell({ children }: { children: ReactNode }) {
           mobileOpen={mobileMenuOpen}
           onCloseMobile={() => setMobileMenuOpen(false)}
           onOpenSearch={() => setCmdOpen(true)}
-          onPreviewSection={(label) =>
+          onPreviewSection={(label) => {
+            if (label === "Chat") {
+              pushToast(
+                "Team Messages — 8 unread threads (Livia Saris is typing about payroll breakdown)",
+                { tone: "info" }
+              );
+              return;
+            }
             pushToast(
-              `${label} preview — live workspaces: Home, Marketing, Finance & Medical Report`,
+              `${label} preview — live modules: Home, Marketing, Finance, Medical Report & Team Billing`,
               { tone: "info" }
-            )
-          }
+            );
+          }}
         />
 
         <main className="flex-1 min-w-0 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
@@ -156,6 +169,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         campaigns={INITIAL_CAMPAIGNS}
         transactions={INITIAL_TRANSACTIONS}
         patients={INITIAL_PATIENTS}
+        invoices={INITIAL_INVOICES}
         onNavigate={(route) => router.push(route)}
         onSelectCustomer={(cust) => {
           setPendingSearch({ route: "/home", query: cust.name });
@@ -173,10 +187,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           setPendingSearch({ route: "/medical-report", query: pat.name });
           if (pathname !== "/medical-report") router.push("/medical-report");
         }}
+        onSelectInvoice={(inv) => {
+          setPendingSearch({ route: "/team/billing", query: inv.invoiceNumber });
+          if (pathname !== "/team/billing") router.push("/team/billing");
+        }}
         onNewTicket={() => triggerRouteNewAction("/home")}
         onNewCampaign={() => triggerRouteNewAction("/marketing")}
         onNewTransaction={() => triggerRouteNewAction("/finance")}
         onNewReport={() => triggerRouteNewAction("/medical-report")}
+        onBuyCredits={() => triggerRouteNewAction("/team/billing")}
       />
 
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
