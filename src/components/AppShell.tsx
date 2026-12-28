@@ -18,13 +18,18 @@ import { INITIAL_CAMPAIGNS } from "@/data/marketingData";
 import { INITIAL_TRANSACTIONS } from "@/data/financeData";
 import { INITIAL_PATIENTS } from "@/data/medicalData";
 import { INITIAL_INVOICES } from "@/data/billingData";
+import {
+  INITIAL_CHAT_THREADS,
+  type ChatSidebarFilter,
+} from "@/data/chatData";
 
 export type AppRoute =
   | "/home"
   | "/marketing"
   | "/finance"
   | "/medical-report"
-  | "/team/billing";
+  | "/team/billing"
+  | "/chat";
 
 interface AppShellContextValue {
   pushToast: (
@@ -36,6 +41,8 @@ interface AppShellContextValue {
   pendingSearch: { route: AppRoute; query: string } | null;
   consumePendingSearch: () => void;
   registerNewAction: (route: AppRoute, handler: () => void) => () => void;
+  chatFilter: ChatSidebarFilter;
+  setChatFilter: (filter: ChatSidebarFilter) => void;
 }
 
 const AppShellContext = createContext<AppShellContextValue | null>(null);
@@ -56,6 +63,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [chatFilter, setChatFilter] = useState<ChatSidebarFilter>("all");
   const [pendingSearch, setPendingSearch] = useState<{
     route: AppRoute;
     query: string;
@@ -128,6 +136,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         pendingSearch,
         consumePendingSearch: () => setPendingSearch(null),
         registerNewAction,
+        chatFilter,
+        setChatFilter,
       }}
     >
       <div
@@ -140,19 +150,19 @@ export function AppShell({ children }: { children: ReactNode }) {
           mobileOpen={mobileMenuOpen}
           onCloseMobile={() => setMobileMenuOpen(false)}
           onOpenSearch={() => setCmdOpen(true)}
-          onPreviewSection={(label) => {
-            if (label === "Chat") {
-              pushToast(
-                "Team Messages — 8 unread threads (Livia Saris is typing about payroll breakdown)",
-                { tone: "info" }
-              );
-              return;
+          chatFilter={chatFilter}
+          onSelectChatFilter={(f) => {
+            setChatFilter(f);
+            if (!pathname.startsWith("/chat")) {
+              router.push("/chat");
             }
-            pushToast(
-              `${label} preview — live modules: Home, Marketing, Finance, Medical Report & Team Billing`,
-              { tone: "info" }
-            );
           }}
+          onPreviewSection={(label) =>
+            pushToast(
+              `${label} preview — live modules: Home, Marketing, Finance, Medical Report, Team Billing & Chat`,
+              { tone: "info" }
+            )
+          }
         />
 
         <main className="flex-1 min-w-0 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
@@ -170,6 +180,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         transactions={INITIAL_TRANSACTIONS}
         patients={INITIAL_PATIENTS}
         invoices={INITIAL_INVOICES}
+        chatThreads={INITIAL_CHAT_THREADS}
         onNavigate={(route) => router.push(route)}
         onSelectCustomer={(cust) => {
           setPendingSearch({ route: "/home", query: cust.name });
@@ -191,11 +202,17 @@ export function AppShell({ children }: { children: ReactNode }) {
           setPendingSearch({ route: "/team/billing", query: inv.invoiceNumber });
           if (pathname !== "/team/billing") router.push("/team/billing");
         }}
+        onSelectChatThread={(thread) => {
+          setChatFilter("all");
+          setPendingSearch({ route: "/chat", query: thread.name });
+          if (pathname !== "/chat") router.push("/chat");
+        }}
         onNewTicket={() => triggerRouteNewAction("/home")}
         onNewCampaign={() => triggerRouteNewAction("/marketing")}
         onNewTransaction={() => triggerRouteNewAction("/finance")}
         onNewReport={() => triggerRouteNewAction("/medical-report")}
         onBuyCredits={() => triggerRouteNewAction("/team/billing")}
+        onNewMessage={() => triggerRouteNewAction("/chat")}
       />
 
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />

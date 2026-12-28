@@ -8,6 +8,7 @@ import {
   Wallet,
   FileHeart,
   CreditCard,
+  MessageSquare,
   ArrowRight,
   Plus,
   Compass,
@@ -25,6 +26,7 @@ import { formatTxAmount } from "@/data/financeData";
 import type { PatientRecord } from "@/data/medicalData";
 import type { InvoiceRecord } from "@/data/billingData";
 import { formatEuro } from "@/data/billingData";
+import type { ChatThread } from "@/data/chatData";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -34,17 +36,20 @@ interface CommandPaletteProps {
   transactions: TransactionRecord[];
   patients: PatientRecord[];
   invoices: InvoiceRecord[];
+  chatThreads: ChatThread[];
   onNavigate: (route: AppRoute) => void;
   onSelectCustomer: (customer: CustomerRecord) => void;
   onSelectCampaign: (campaign: Campaign) => void;
   onSelectTransaction: (transaction: TransactionRecord) => void;
   onSelectPatient: (patient: PatientRecord) => void;
   onSelectInvoice: (invoice: InvoiceRecord) => void;
+  onSelectChatThread: (thread: ChatThread) => void;
   onNewTicket: () => void;
   onNewCampaign: () => void;
   onNewTransaction: () => void;
   onNewReport: () => void;
   onBuyCredits: () => void;
+  onNewMessage: () => void;
 }
 
 export function CommandPalette({
@@ -55,17 +60,20 @@ export function CommandPalette({
   transactions,
   patients,
   invoices,
+  chatThreads,
   onNavigate,
   onSelectCustomer,
   onSelectCampaign,
   onSelectTransaction,
   onSelectPatient,
   onSelectInvoice,
+  onSelectChatThread,
   onNewTicket,
   onNewCampaign,
   onNewTransaction,
   onNewReport,
   onBuyCredits,
+  onNewMessage,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
@@ -86,11 +94,12 @@ export function CommandPalette({
       group:
         | "Navigation"
         | "Actions"
+        | "Chat Threads"
+        | "Invoices"
         | "Customers"
         | "Campaigns"
         | "Transactions"
-        | "Patients"
-        | "Invoices";
+        | "Patients";
       label: string;
       meta: string;
       run: () => void;
@@ -161,6 +170,45 @@ export function CommandPalette({
       });
     }
 
+    if (!q || "chat messages direct channels livia saris".includes(q)) {
+      items.push({
+        id: "nav-chat",
+        group: "Navigation",
+        label: "Go to Team Messages & Chat",
+        meta: "/chat",
+        run: () => {
+          onNavigate("/chat");
+          onClose();
+        },
+      });
+    }
+
+    if (!q || "new message chat direct send invite".includes(q)) {
+      items.push({
+        id: "action-new-message",
+        group: "Actions",
+        label: "Start a new message",
+        meta: "Chat",
+        run: () => {
+          onClose();
+          onNewMessage();
+        },
+      });
+    }
+
+    if (!q || "buy credits top up billing ai credits".includes(q)) {
+      items.push({
+        id: "action-buy-credits",
+        group: "Actions",
+        label: "Buy AI credit pack",
+        meta: "Team Billing",
+        run: () => {
+          onClose();
+          onBuyCredits();
+        },
+      });
+    }
+
     if (!q || "create ticket customer order add home".includes(q)) {
       items.push({
         id: "action-new-ticket",
@@ -213,18 +261,27 @@ export function CommandPalette({
       });
     }
 
-    if (!q || "buy credits top up billing ai credits".includes(q)) {
-      items.push({
-        id: "action-buy-credits",
-        group: "Actions",
-        label: "Buy AI credit pack",
-        meta: "Team Billing",
-        run: () => {
-          onClose();
-          onBuyCredits();
-        },
+    chatThreads
+      .filter(
+        (t) =>
+          !q ||
+          t.name.toLowerCase().includes(q) ||
+          t.role.toLowerCase().includes(q) ||
+          t.preview.toLowerCase().includes(q)
+      )
+      .slice(0, q ? 5 : 3)
+      .forEach((t) => {
+        items.push({
+          id: t.id,
+          group: "Chat Threads",
+          label: t.name,
+          meta: `${t.role} · ${t.lastTime}`,
+          run: () => {
+            onSelectChatThread(t);
+            onClose();
+          },
+        });
       });
-    }
 
     invoices
       .filter(
@@ -234,7 +291,7 @@ export function CommandPalette({
           inv.description.toLowerCase().includes(q) ||
           inv.status.toLowerCase().includes(q)
       )
-      .slice(0, q ? 5 : 3)
+      .slice(0, q ? 4 : 2)
       .forEach((inv) => {
         items.push({
           id: inv.id,
@@ -344,6 +401,7 @@ export function CommandPalette({
     transactions,
     patients,
     invoices,
+    chatThreads,
     onClose,
     onNavigate,
     onNewTicket,
@@ -351,11 +409,13 @@ export function CommandPalette({
     onNewTransaction,
     onNewReport,
     onBuyCredits,
+    onNewMessage,
     onSelectCustomer,
     onSelectCampaign,
     onSelectTransaction,
     onSelectPatient,
     onSelectInvoice,
+    onSelectChatThread,
   ]);
 
   useEffect(() => {
@@ -420,7 +480,7 @@ export function CommandPalette({
               setQuery(e.target.value);
               setActiveIdx(0);
             }}
-            placeholder="Search pages, invoices (INV-2080), customers, campaigns, or patients..."
+            placeholder="Search 6 pages, chat threads, invoices (INV-2080), customers, or patients..."
             className="w-full bg-transparent outline-none"
             style={{
               color: "var(--semantic-text-strong)",
@@ -445,8 +505,8 @@ export function CommandPalette({
               className="py-8 text-center"
               style={{ color: "var(--semantic-text-secondary)" }}
             >
-              No matching pages, invoices, customers, campaigns, transactions,
-              or patients found.
+              No matching pages, chat threads, invoices, customers, campaigns,
+              transactions, or patients found.
             </div>
           ) : (
             results.map((item, idx) => {
@@ -479,6 +539,11 @@ export function CommandPalette({
                     <div className="flex items-center gap-2.5 min-w-0">
                       {item.group === "Actions" ? (
                         <Plus
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
+                      ) : item.group === "Chat Threads" ? (
+                        <MessageSquare
                           size={14}
                           style={{ color: "var(--semantic-brand-primary)" }}
                         />
@@ -524,6 +589,11 @@ export function CommandPalette({
                         />
                       ) : item.id === "nav-billing" ? (
                         <CreditCard
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
+                      ) : item.id === "nav-chat" ? (
+                        <MessageSquare
                           size={14}
                           style={{ color: "var(--semantic-brand-primary)" }}
                         />

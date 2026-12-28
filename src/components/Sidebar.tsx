@@ -24,8 +24,13 @@ import {
   Blocks,
   Bell,
   ShieldCheck,
+  Hash,
+  AtSign,
+  Pin,
+  Archive,
   X,
 } from "lucide-react";
+import type { ChatSidebarFilter } from "@/data/chatData";
 
 export type NavSection =
   | "Home"
@@ -41,7 +46,6 @@ export type NavSection =
   | "Integrations"
   | "Notifications"
   | "Account"
-  | "Chat"
   | "Support"
   | "Settings";
 
@@ -51,6 +55,8 @@ interface SidebarProps {
   mobileOpen: boolean;
   onCloseMobile: () => void;
   onOpenSearch: () => void;
+  chatFilter: ChatSidebarFilter;
+  onSelectChatFilter: (filter: ChatSidebarFilter) => void;
   onPreviewSection: (label: NavSection) => void;
 }
 
@@ -67,6 +73,20 @@ const WORKSPACE_MENU: {
   { label: "Finance", href: "/finance", icon: Wallet },
   { label: "Medical Report", href: "/medical-report", icon: FileHeart },
   { label: "Profile", icon: User },
+];
+
+const CHAT_MENU: {
+  id: ChatSidebarFilter;
+  label: string;
+  icon: typeof MessageSquare;
+  badge?: string;
+}[] = [
+  { id: "all", label: "All messages", icon: MessageSquare, badge: "8" },
+  { id: "direct", label: "Direct messages", icon: User, badge: "4" },
+  { id: "channels", label: "Channels", icon: Hash, badge: "3" },
+  { id: "mentions", label: "Mentions", icon: AtSign, badge: "1" },
+  { id: "pinned", label: "Pinned", icon: Pin },
+  { id: "archived", label: "Archived", icon: Archive },
 ];
 
 const TEAM_MENU: {
@@ -88,12 +108,18 @@ export function Sidebar({
   mobileOpen,
   onCloseMobile,
   onOpenSearch,
+  chatFilter,
+  onSelectChatFilter,
   onPreviewSection,
 }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
 
-  const isTeamMode = pathname.startsWith("/team");
+  const mode: "home" | "chat" | "team" = pathname.startsWith("/team")
+    ? "team"
+    : pathname.startsWith("/chat")
+    ? "chat"
+    : "home";
 
   const isRouteActive = (href?: string) => {
     if (!href) return false;
@@ -103,10 +129,10 @@ export function Sidebar({
     return pathname.startsWith(href);
   };
 
-  const activeMenu = isTeamMode ? TEAM_MENU : WORKSPACE_MENU;
-
   const sidebarInner = (isDrawer: boolean) => {
     const isCompact = !isDrawer && collapsed;
+    const showWorkspaceBadgeHeader = mode === "team" || mode === "chat";
+
     return (
       <div
         className="flex h-full flex-col justify-between select-none"
@@ -118,99 +144,56 @@ export function Sidebar({
       >
         {/* Top Block */}
         <div className="flex flex-col gap-4">
-          {/* Dual-Mode Top Rail Switcher (Home | Chat | Team) */}
+          {/* 3-Mode Top Rail Switcher (Home | Chat | Team) */}
           {!isCompact ? (
             <div
               className="flex items-center gap-1"
               style={{ height: "var(--primitive-control-height-default)" }}
             >
-              {/* Home Mode Tab */}
-              <button
-                type="button"
-                onClick={() => {
-                  if (isTeamMode) router.push("/home");
-                  if (isDrawer) onCloseMobile();
-                }}
-                title="Home Workspace"
-                aria-label="Home Workspace"
-                className="tactile-btn flex items-center justify-center gap-1.5 cursor-pointer"
-                style={{
-                  flex: !isTeamMode ? "1.35" : "0.7",
-                  height: "var(--primitive-control-height-default)",
-                  borderRadius: "var(--primitive-radius-dialog)",
-                  backgroundColor: !isTeamMode
-                    ? "var(--semantic-surface-canvas)"
-                    : "transparent",
-                  border: !isTeamMode
-                    ? "1px solid var(--semantic-border-default)"
-                    : "1px solid transparent",
-                  color: !isTeamMode
-                    ? "var(--semantic-text-strong)"
-                    : "var(--semantic-text-secondary)",
-                  fontWeight: !isTeamMode
-                    ? "var(--typography-font-weight-semibold)"
-                    : "var(--typography-font-weight-medium)",
-                  fontSize: "var(--typography-text-single-line-default-size)",
-                }}
-              >
-                <Home size={14} strokeWidth={1.7} />
-                {!isTeamMode && <span>Home</span>}
-              </button>
-
-              {/* Chat Tab (informative quick preview) */}
-              <button
-                type="button"
-                onClick={() => {
-                  onPreviewSection("Chat");
-                  if (isDrawer) onCloseMobile();
-                }}
-                title="Team Messages"
-                aria-label="Team Messages"
-                className="tactile-btn flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[var(--semantic-surface-control)]"
-                style={{
-                  flex: "0.7",
-                  height: "var(--primitive-control-height-default)",
-                  borderRadius: "var(--primitive-radius-dialog)",
-                  backgroundColor: "transparent",
-                  border: "1px solid transparent",
-                  color: "var(--semantic-text-secondary)",
-                }}
-              >
-                <MessageSquare size={14} strokeWidth={1.65} />
-              </button>
-
-              {/* Team Mode Tab */}
-              <button
-                type="button"
-                onClick={() => {
-                  if (!isTeamMode) router.push("/team/billing");
-                  if (isDrawer) onCloseMobile();
-                }}
-                title="Team & Billing Settings"
-                aria-label="Team & Billing Settings"
-                className="tactile-btn flex items-center justify-center gap-1.5 cursor-pointer"
-                style={{
-                  flex: isTeamMode ? "1.35" : "0.7",
-                  height: "var(--primitive-control-height-default)",
-                  borderRadius: "var(--primitive-radius-dialog)",
-                  backgroundColor: isTeamMode
-                    ? "var(--semantic-surface-canvas)"
-                    : "transparent",
-                  border: isTeamMode
-                    ? "1px solid var(--semantic-border-default)"
-                    : "1px solid transparent",
-                  color: isTeamMode
-                    ? "var(--semantic-text-strong)"
-                    : "var(--semantic-text-secondary)",
-                  fontWeight: isTeamMode
-                    ? "var(--typography-font-weight-semibold)"
-                    : "var(--typography-font-weight-medium)",
-                  fontSize: "var(--typography-text-single-line-default-size)",
-                }}
-              >
-                <Users size={14} strokeWidth={1.7} />
-                {isTeamMode && <span>Team</span>}
-              </button>
+              {(
+                [
+                  { id: "home", label: "Home", href: "/home", icon: Home },
+                  { id: "chat", label: "Chat", href: "/chat", icon: MessageSquare },
+                  { id: "team", label: "Team", href: "/team/billing", icon: Users },
+                ] as const
+              ).map((tab) => {
+                const Icon = tab.icon;
+                const active = mode === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      if (!active) router.push(tab.href);
+                      if (isDrawer) onCloseMobile();
+                    }}
+                    title={tab.label}
+                    aria-label={`Switch to ${tab.label}`}
+                    className="tactile-btn flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[var(--semantic-surface-control)]"
+                    style={{
+                      flex: active ? "1.35" : "0.7",
+                      height: "var(--primitive-control-height-default)",
+                      borderRadius: "var(--primitive-radius-dialog)",
+                      backgroundColor: active
+                        ? "var(--semantic-surface-canvas)"
+                        : "transparent",
+                      border: active
+                        ? "1px solid var(--semantic-border-default)"
+                        : "1px solid transparent",
+                      color: active
+                        ? "var(--semantic-text-strong)"
+                        : "var(--semantic-text-secondary)",
+                      fontWeight: active
+                        ? "var(--typography-font-weight-semibold)"
+                        : "var(--typography-font-weight-medium)",
+                      fontSize: "var(--typography-text-single-line-default-size)",
+                    }}
+                  >
+                    <Icon size={14} strokeWidth={1.7} />
+                    {active && <span>{tab.label}</span>}
+                  </button>
+                );
+              })}
 
               {isDrawer && (
                 <button
@@ -241,19 +224,42 @@ export function Sidebar({
               >
                 <PanelLeftOpen size={15} />
               </button>
-              <button
-                type="button"
-                onClick={() => router.push(isTeamMode ? "/home" : "/team/billing")}
-                title={isTeamMode ? "Switch to Home Workspace" : "Switch to Team & Billing"}
-                aria-label={isTeamMode ? "Switch to Home Workspace" : "Switch to Team & Billing"}
-                className="tactile-btn flex h-7 w-8 items-center justify-center cursor-pointer hover:bg-[var(--semantic-surface-control)]"
-                style={{
-                  borderRadius: "var(--primitive-radius-dialog)",
-                  color: "var(--semantic-brand-primary)",
-                }}
-              >
-                {isTeamMode ? <Home size={14} /> : <Users size={14} />}
-              </button>
+              <div className="flex flex-col items-center gap-1">
+                {(
+                  [
+                    { id: "home", href: "/home", icon: Home, label: "Home" },
+                    { id: "chat", href: "/chat", icon: MessageSquare, label: "Chat" },
+                    { id: "team", href: "/team/billing", icon: Users, label: "Team" },
+                  ] as const
+                ).map((t) => {
+                  const Icon = t.icon;
+                  const active = mode === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => router.push(t.href)}
+                      title={t.label}
+                      aria-label={t.label}
+                      className="tactile-btn flex h-7 w-8 items-center justify-center cursor-pointer hover:bg-[var(--semantic-surface-control)]"
+                      style={{
+                        borderRadius: "var(--primitive-radius-dialog)",
+                        backgroundColor: active
+                          ? "var(--semantic-surface-canvas)"
+                          : "transparent",
+                        border: active
+                          ? "1px solid var(--semantic-border-default)"
+                          : "1px solid transparent",
+                        color: active
+                          ? "var(--semantic-brand-primary)"
+                          : "var(--semantic-text-secondary)",
+                      }}
+                    >
+                      <Icon size={14} />
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
 
@@ -264,7 +270,7 @@ export function Sidebar({
             } gap-2`}
           >
             <div className="flex items-center gap-2 min-w-0">
-              {isTeamMode ? (
+              {showWorkspaceBadgeHeader ? (
                 <div
                   className="flex shrink-0 items-center justify-center font-bold"
                   style={{
@@ -301,7 +307,9 @@ export function Sidebar({
                 <button
                   type="button"
                   onClick={() =>
-                    onPreviewSection(isTeamMode ? "Company" : "Profile")
+                    onPreviewSection(
+                      showWorkspaceBadgeHeader ? "Company" : "Profile"
+                    )
                   }
                   className="tactile-btn flex items-center gap-1 truncate cursor-pointer hover:opacity-80"
                   style={{
@@ -311,7 +319,7 @@ export function Sidebar({
                   }}
                 >
                   <span className="truncate">
-                    {isTeamMode ? "CoreOps" : "Alex Morgan"}
+                    {showWorkspaceBadgeHeader ? "CoreOps" : "Alex Morgan"}
                   </span>
                   <ChevronDown
                     size={13}
@@ -380,119 +388,205 @@ export function Sidebar({
             )}
           </button>
 
-          {/* Primary Menu (Workspace or Team Mode) */}
-          <nav
-            className="flex flex-col gap-1"
-            aria-label={isTeamMode ? "Team navigation" : "Main navigation"}
-          >
-            {activeMenu.map((item) => {
-              const Icon = item.icon;
-              const active = isRouteActive(item.href);
-              const badge = "badge" in item ? item.badge : undefined;
-
-              const sharedClass = `tactile-btn group relative flex items-center ${
-                isCompact ? "justify-center px-0" : "justify-between px-2.5"
-              } w-full cursor-pointer no-underline ${
-                active ? "" : "hover:bg-[var(--semantic-surface-control)]"
-              }`;
-
-              const sharedStyle = {
-                height: "var(--primitive-control-height-lg)",
-                borderRadius: "var(--primitive-radius-dialog)",
-                backgroundColor: active
-                  ? "var(--semantic-brand-primary)"
-                  : "transparent",
-                color: active
-                  ? "var(--semantic-text-inverse)"
-                  : "var(--semantic-text-control)",
-                fontWeight: active
-                  ? "var(--typography-font-weight-semibold)"
-                  : "var(--typography-font-weight-medium)",
-              } as const;
-
-              const innerContent = (
-                <>
-                  <span className="flex items-center gap-2.5 min-w-0">
-                    <Icon
-                      size={16}
-                      strokeWidth={1.65}
-                      style={{
-                        color: active
-                          ? "var(--semantic-text-inverse)"
-                          : "var(--semantic-text-secondary)",
-                      }}
-                    />
-                    {!isCompact && <span className="truncate">{item.label}</span>}
-                  </span>
-                  {!isCompact && badge && (
-                    <span
-                      className="px-1.5 py-0.5 tabular-nums font-medium"
-                      style={{
-                        borderRadius: "var(--primitive-radius-token)",
-                        backgroundColor: active
-                          ? "rgba(255,255,255,0.2)"
-                          : "var(--semantic-surface-control)",
-                        color: active
-                          ? "var(--semantic-text-inverse)"
-                          : "var(--semantic-text-secondary)",
-                        fontSize: "var(--typography-text-single-line-small-size)",
-                      }}
-                    >
-                      {badge}
-                    </span>
-                  )}
-                  {isCompact && (
-                    <span
-                      className="pointer-events-none absolute left-full z-40 ml-2.5 whitespace-nowrap px-2 py-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-                      style={{
-                        backgroundColor: "var(--semantic-surface-inverse)",
-                        color: "var(--semantic-text-inverse)",
-                        borderRadius: "var(--primitive-radius-control)",
-                        fontSize: "var(--typography-text-single-line-small-size)",
-                        boxShadow: "var(--shadow-popover)",
-                      }}
-                    >
-                      {item.label}
-                    </span>
-                  )}
-                </>
-              );
-
-              if (item.href) {
+          {/* Primary Menu (Workspace / Chat / Team Mode) */}
+          {mode === "chat" ? (
+            <nav className="flex flex-col gap-1" aria-label="Chat navigation">
+              {CHAT_MENU.map((item) => {
+                const Icon = item.icon;
+                const active = chatFilter === item.id;
                 return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
+                  <button
+                    key={item.id}
+                    type="button"
                     onClick={() => {
+                      onSelectChatFilter(item.id);
+                      if (isDrawer) onCloseMobile();
+                    }}
+                    title={isCompact ? item.label : undefined}
+                    className={`tactile-btn group relative flex items-center ${
+                      isCompact ? "justify-center px-0" : "justify-between px-2.5"
+                    } w-full cursor-pointer ${
+                      active ? "" : "hover:bg-[var(--semantic-surface-control)]"
+                    }`}
+                    style={{
+                      height: "var(--primitive-control-height-lg)",
+                      borderRadius: "var(--primitive-radius-dialog)",
+                      backgroundColor: active
+                        ? "var(--semantic-brand-primary)"
+                        : "transparent",
+                      color: active
+                        ? "var(--semantic-text-inverse)"
+                        : "var(--semantic-text-control)",
+                      fontWeight: active
+                        ? "var(--typography-font-weight-semibold)"
+                        : "var(--typography-font-weight-medium)",
+                    }}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        size={16}
+                        strokeWidth={1.65}
+                        style={{
+                          color: active
+                            ? "var(--semantic-text-inverse)"
+                            : "var(--semantic-text-secondary)",
+                        }}
+                      />
+                      {!isCompact && <span className="truncate">{item.label}</span>}
+                    </span>
+                    {!isCompact && item.badge && (
+                      <span
+                        className="px-1.5 py-0.5 tabular-nums font-medium"
+                        style={{
+                          borderRadius: "var(--primitive-radius-token)",
+                          backgroundColor: active
+                            ? "rgba(255,255,255,0.2)"
+                            : "var(--semantic-surface-control)",
+                          color: active
+                            ? "var(--semantic-text-inverse)"
+                            : "var(--semantic-text-secondary)",
+                          fontSize:
+                            "var(--typography-text-single-line-small-size)",
+                        }}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                    {isCompact && (
+                      <span
+                        className="pointer-events-none absolute left-full z-40 ml-2.5 whitespace-nowrap px-2 py-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                        style={{
+                          backgroundColor: "var(--semantic-surface-inverse)",
+                          color: "var(--semantic-text-inverse)",
+                          borderRadius: "var(--primitive-radius-control)",
+                          fontSize:
+                            "var(--typography-text-single-line-small-size)",
+                          boxShadow: "var(--shadow-popover)",
+                        }}
+                      >
+                        {item.label}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+          ) : (
+            <nav
+              className="flex flex-col gap-1"
+              aria-label={mode === "team" ? "Team navigation" : "Main navigation"}
+            >
+              {(mode === "team" ? TEAM_MENU : WORKSPACE_MENU).map((item) => {
+                const Icon = item.icon;
+                const active = isRouteActive(item.href);
+                const badge = "badge" in item ? item.badge : undefined;
+
+                const sharedClass = `tactile-btn group relative flex items-center ${
+                  isCompact ? "justify-center px-0" : "justify-between px-2.5"
+                } w-full cursor-pointer no-underline ${
+                  active ? "" : "hover:bg-[var(--semantic-surface-control)]"
+                }`;
+
+                const sharedStyle = {
+                  height: "var(--primitive-control-height-lg)",
+                  borderRadius: "var(--primitive-radius-dialog)",
+                  backgroundColor: active
+                    ? "var(--semantic-brand-primary)"
+                    : "transparent",
+                  color: active
+                    ? "var(--semantic-text-inverse)"
+                    : "var(--semantic-text-control)",
+                  fontWeight: active
+                    ? "var(--typography-font-weight-semibold)"
+                    : "var(--typography-font-weight-medium)",
+                } as const;
+
+                const innerContent = (
+                  <>
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        size={16}
+                        strokeWidth={1.65}
+                        style={{
+                          color: active
+                            ? "var(--semantic-text-inverse)"
+                            : "var(--semantic-text-secondary)",
+                        }}
+                      />
+                      {!isCompact && <span className="truncate">{item.label}</span>}
+                    </span>
+                    {!isCompact && badge && (
+                      <span
+                        className="px-1.5 py-0.5 tabular-nums font-medium"
+                        style={{
+                          borderRadius: "var(--primitive-radius-token)",
+                          backgroundColor: active
+                            ? "rgba(255,255,255,0.2)"
+                            : "var(--semantic-surface-control)",
+                          color: active
+                            ? "var(--semantic-text-inverse)"
+                            : "var(--semantic-text-secondary)",
+                          fontSize:
+                            "var(--typography-text-single-line-small-size)",
+                        }}
+                      >
+                        {badge}
+                      </span>
+                    )}
+                    {isCompact && (
+                      <span
+                        className="pointer-events-none absolute left-full z-40 ml-2.5 whitespace-nowrap px-2 py-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                        style={{
+                          backgroundColor: "var(--semantic-surface-inverse)",
+                          color: "var(--semantic-text-inverse)",
+                          borderRadius: "var(--primitive-radius-control)",
+                          fontSize:
+                            "var(--typography-text-single-line-small-size)",
+                          boxShadow: "var(--shadow-popover)",
+                        }}
+                      >
+                        {item.label}
+                      </span>
+                    )}
+                  </>
+                );
+
+                if (item.href) {
+                  return (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => {
+                        if (isDrawer) onCloseMobile();
+                      }}
+                      title={isCompact ? item.label : undefined}
+                      className={sharedClass}
+                      style={sharedStyle}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      {innerContent}
+                    </Link>
+                  );
+                }
+
+                return (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => {
+                      onPreviewSection(item.label);
                       if (isDrawer) onCloseMobile();
                     }}
                     title={isCompact ? item.label : undefined}
                     className={sharedClass}
                     style={sharedStyle}
-                    aria-current={active ? "page" : undefined}
                   >
                     {innerContent}
-                  </Link>
+                  </button>
                 );
-              }
-
-              return (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => {
-                    onPreviewSection(item.label);
-                    if (isDrawer) onCloseMobile();
-                  }}
-                  title={isCompact ? item.label : undefined}
-                  className={sharedClass}
-                  style={sharedStyle}
-                >
-                  {innerContent}
-                </button>
-              );
-            })}
-          </nav>
+              })}
+            </nav>
+          )}
         </div>
 
         {/* Bottom Block */}
@@ -578,9 +672,9 @@ export function Sidebar({
             </Link>
           </div>
 
-          {/* Footer Card (Workspace card in Home mode; User card in Team mode) */}
+          {/* Footer Card */}
           <Link
-            href={isTeamMode ? "/home" : "/team/billing"}
+            href={mode === "home" ? "/team/billing" : "/home"}
             onClick={() => {
               if (isDrawer) onCloseMobile();
             }}
@@ -593,13 +687,13 @@ export function Sidebar({
               borderRadius: "var(--primitive-radius-dialog)",
             }}
             title={
-              isTeamMode
-                ? "Alex Morgan (hello@coreops.app) — Switch to Home"
-                : "CoreOps (hello@coreops.app) — Open Team Billing"
+              showWorkspaceBadgeHeader
+                ? "Alex Morgan (hello@coreops.app)"
+                : "CoreOps (hello@coreops.app)"
             }
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              {isTeamMode ? (
+              {showWorkspaceBadgeHeader ? (
                 <div
                   className="flex shrink-0 items-center justify-center font-semibold"
                   style={{
@@ -638,7 +732,7 @@ export function Sidebar({
                       lineHeight: "16px",
                     }}
                   >
-                    {isTeamMode ? "Alex Morgan" : "CoreOps"}
+                    {showWorkspaceBadgeHeader ? "Alex Morgan" : "CoreOps"}
                   </span>
                   <span
                     className="truncate"
@@ -668,7 +762,6 @@ export function Sidebar({
 
   return (
     <>
-      {/* Desktop collapsible sidebar */}
       <aside
         className="hidden lg:block shrink-0 sticky top-0 h-screen"
         style={{
@@ -679,7 +772,6 @@ export function Sidebar({
         {sidebarInner(false)}
       </aside>
 
-      {/* Mobile/Tablet slide-over drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
