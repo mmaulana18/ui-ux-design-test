@@ -1,0 +1,604 @@
+/* ==========================================================================
+ * NFTR Dual-Platform Design System Tokens (Auto-generated from 420 W3C Tokens)
+ * Scoped strictly to [data-ds="nftr"] — 0 collision with Airtable tokens.css
+ * ========================================================================== */
+
+[data-ds="nftr"] {
+  /* --- primitives (47 tokens) --- */
+  --nftr-primitives-color-alpha-black-10: #0000001A;
+  --nftr-primitives-color-alpha-focus-purple-22: #7C39ED38;
+  --nftr-primitives-color-alpha-shadow-lg: #0F172A1F;
+  --nftr-primitives-color-alpha-shadow-md: #0F172A14;
+  --nftr-primitives-color-alpha-shadow-sm: #0F172A0F;
+  --nftr-primitives-color-alpha-shadow-xl: #0F172A2E;
+  --nftr-primitives-color-alpha-shadow-xs: #0F172A0D;
+  --nftr-primitives-color-blue-bright: #2D7FF9;
+  --nftr-primitives-color-blue-light-1: #9CC7FF;
+  --nftr-primitives-color-blue-light-2: #CFDFFF;
+  --nftr-primitives-color-blue-linked-record: #E9EEF9;
+  --nftr-primitives-color-cyan-bright: #18BFFF;
+  --nftr-primitives-color-cyan-light-2: #D0F0FD;
+  --nftr-primitives-color-gray-avatar-border: #EEEEEE;
+  --nftr-primitives-color-gray-light-1: #FAFAFA;
+  --nftr-primitives-color-gray-light-2: #F2F2F2;
+  --nftr-primitives-color-gray-light-3: #E8E8E8;
+  --nftr-primitives-color-gray-light-4: #E0E0E0;
+  --nftr-primitives-color-green-bright: #20C933;
+  --nftr-primitives-color-green-light-1: #93E088;
+  --nftr-primitives-color-green-light-2: #D1F7C4;
+  --nftr-primitives-color-neutral-control: #424242;
+  --nftr-primitives-color-neutral-dark: #333333;
+  --nftr-primitives-color-neutral-ink-muted: #898989;
+  --nftr-primitives-color-neutral-ink-strong: #0F0F0F;
+  --nftr-primitives-color-neutral-light: #757575;
+  --nftr-primitives-color-neutral-white: #FFFFFF;
+  --nftr-primitives-color-orange-bright: #FF6F2C;
+  --nftr-primitives-color-pink-bright: #FF08C2;
+  --nftr-primitives-color-pink-light-1: #F99DE2;
+  --nftr-primitives-color-purple-base: #7C39ED;
+  --nftr-primitives-color-purple-bright: #8B46FF;
+  --nftr-primitives-color-purple-dark-1: #6B1CB0;
+  --nftr-primitives-color-purple-light-1: #CDB0FF;
+  --nftr-primitives-color-purple-light-2: #EDE3FE;
+  --nftr-primitives-color-red-base: #EF3061;
+  --nftr-primitives-color-red-light-2: #FFDCE5;
+  --nftr-primitives-color-teal-bright: #20D9D2;
+  --nftr-primitives-color-teal-light-1: #72DDC3;
+  --nftr-primitives-color-token-ink-blue: #102046;
+  --nftr-primitives-color-token-ink-cyan: #04283F;
+  --nftr-primitives-color-token-ink-green: #0B1D05;
+  --nftr-primitives-color-token-ink-purple: #280B42;
+  --nftr-primitives-color-token-ink-red: #4C0C1C;
+  --nftr-primitives-color-token-ink-yellow: #3B2501;
+  --nftr-primitives-color-yellow-bright: #FCB400;
+  --nftr-primitives-color-yellow-light-2: #FFEAB6;
+
+  /* --- semantic (31 tokens) --- */
+  --nftr-semantic-action-primary: var(--nftr-primitives-color-blue-bright);
+  --nftr-semantic-border-avatar: var(--nftr-primitives-color-gray-avatar-border);
+  --nftr-semantic-border-default: var(--nftr-primitives-color-gray-light-4);
+  --nftr-semantic-border-dialog: var(--nftr-primitives-color-alpha-black-10);
+  --nftr-semantic-border-focus: var(--nftr-primitives-color-purple-base);
+  --nftr-semantic-border-subtle: var(--nftr-primitives-color-gray-light-2);
+  --nftr-semantic-brand-accent: var(--nftr-primitives-color-purple-bright);
+  --nftr-semantic-brand-primary: var(--nftr-primitives-color-purple-base);
+  --nftr-semantic-brand-primary-hover: var(--nftr-primitives-color-purple-dark-1);
+  --nftr-semantic-effect-focus-halo: var(--nftr-primitives-color-alpha-focus-purple-22);
+  --nftr-semantic-effect-shadow-lg: var(--nftr-primitives-color-alpha-shadow-lg);
+  --nftr-semantic-effect-shadow-md: var(--nftr-primitives-color-alpha-shadow-md);
+  --nftr-semantic-effect-shadow-sm: var(--nftr-primitives-color-alpha-shadow-sm);
+  --nftr-semantic-effect-shadow-xl: var(--nftr-primitives-color-alpha-shadow-xl);
+  --nftr-semantic-effect-shadow-xs: var(--nftr-primitives-color-alpha-shadow-xs);
+  --nftr-semantic-status-critical: var(--nftr-primitives-color-red-base);
+  --nftr-semantic-status-critical-subtle: var(--nftr-primitives-color-red-light-2);
+  --nftr-semantic-status-positive: var(--nftr-primitives-color-green-bright);
+  --nftr-semantic-status-warning: var(--nftr-primitives-color-yellow-bright);
+  --nftr-semantic-status-warning-subtle: var(--nftr-primitives-color-yellow-light-2);
+  --nftr-semantic-surface-canvas: var(--nftr-primitives-color-neutral-white);
+  --nftr-semantic-surface-control: var(--nftr-primitives-color-gray-light-2);
+  --nftr-semantic-surface-control-hover: var(--nftr-primitives-color-gray-light-3);
+  --nftr-semantic-surface-linked-record: var(--nftr-primitives-color-blue-linked-record);
+  --nftr-semantic-surface-subtle: var(--nftr-primitives-color-gray-light-1);
+  --nftr-semantic-text-control: var(--nftr-primitives-color-neutral-control);
+  --nftr-semantic-text-inverse: var(--nftr-primitives-color-neutral-white);
+  --nftr-semantic-text-muted: var(--nftr-primitives-color-neutral-ink-muted);
+  --nftr-semantic-text-primary: var(--nftr-primitives-color-neutral-dark);
+  --nftr-semantic-text-secondary: var(--nftr-primitives-color-neutral-light);
+  --nftr-semantic-text-strong: var(--nftr-primitives-color-neutral-ink-strong);
+
+  /* --- dimensions (83 tokens) --- */
+  --nftr-dimensions-ios-layout-columns-ipad: 12;
+  --nftr-dimensions-ios-layout-columns-iphone: 4;
+  --nftr-dimensions-ios-layout-margin-compact: 16px;
+  --nftr-dimensions-ios-layout-margin-regular: 20px;
+  --nftr-dimensions-ios-radius-card: 16px;
+  --nftr-dimensions-ios-radius-container: 22px;
+  --nftr-dimensions-ios-radius-control: 12px;
+  --nftr-dimensions-ios-radius-input: 12px;
+  --nftr-dimensions-ios-radius-sheet: 28px;
+  --nftr-dimensions-ios-size-control-lg: 50px;
+  --nftr-dimensions-ios-size-control-md: 44px;
+  --nftr-dimensions-ios-size-control-sm: 32px;
+  --nftr-dimensions-ios-size-touch-min: 44px;
+  --nftr-dimensions-macos-layout-columns: 12;
+  --nftr-dimensions-macos-layout-gutter: 16px;
+  --nftr-dimensions-macos-layout-margin: 24px;
+  --nftr-dimensions-macos-layout-sidebar-width: 240px;
+  --nftr-dimensions-macos-radius-card: 10px;
+  --nftr-dimensions-macos-radius-control: 6px;
+  --nftr-dimensions-macos-radius-dialog: 12px;
+  --nftr-dimensions-macos-radius-input: 6px;
+  --nftr-dimensions-macos-radius-popover: 10px;
+  --nftr-dimensions-macos-size-control-lg: 36px;
+  --nftr-dimensions-macos-size-control-md: 32px;
+  --nftr-dimensions-macos-size-control-sm: 28px;
+  --nftr-dimensions-macos-size-hit-min: 24px;
+  --nftr-dimensions-macos-space-panel-padding: 20px;
+  --nftr-dimensions-shared-border-width-default: 1px;
+  --nftr-dimensions-shared-border-width-focus: 2px;
+  --nftr-dimensions-shared-border-width-strong: 2px;
+  --nftr-dimensions-shared-icon-padding-12: 1px;
+  --nftr-dimensions-shared-icon-padding-16: 2px;
+  --nftr-dimensions-shared-icon-padding-20: 2px;
+  --nftr-dimensions-shared-icon-padding-24: 3px;
+  --nftr-dimensions-shared-icon-padding-32: 4px;
+  --nftr-dimensions-shared-icon-padding-40: 5px;
+  --nftr-dimensions-shared-icon-padding-48: 6px;
+  --nftr-dimensions-shared-icon-padding-64: 8px;
+  --nftr-dimensions-shared-icon-padding-96: 12px;
+  --nftr-dimensions-shared-icon-padding-128: 16px;
+  --nftr-dimensions-shared-icon-padding-256: 32px;
+  --nftr-dimensions-shared-icon-padding-512: 64px;
+  --nftr-dimensions-shared-icon-size-12: 12px;
+  --nftr-dimensions-shared-icon-size-16: 16px;
+  --nftr-dimensions-shared-icon-size-20: 20px;
+  --nftr-dimensions-shared-icon-size-24: 24px;
+  --nftr-dimensions-shared-icon-size-32: 32px;
+  --nftr-dimensions-shared-icon-size-40: 40px;
+  --nftr-dimensions-shared-icon-size-48: 48px;
+  --nftr-dimensions-shared-icon-size-64: 64px;
+  --nftr-dimensions-shared-icon-size-96: 96px;
+  --nftr-dimensions-shared-icon-size-128: 128px;
+  --nftr-dimensions-shared-icon-size-256: 256px;
+  --nftr-dimensions-shared-icon-size-512: 512px;
+  --nftr-dimensions-shared-icon-stroke-12: 1.25px;
+  --nftr-dimensions-shared-icon-stroke-16: 1.5px;
+  --nftr-dimensions-shared-icon-stroke-20: 1.75px;
+  --nftr-dimensions-shared-icon-stroke-24: 2px;
+  --nftr-dimensions-shared-icon-stroke-32: 2.5px;
+  --nftr-dimensions-shared-icon-stroke-40: 3px;
+  --nftr-dimensions-shared-icon-stroke-48: 3.5px;
+  --nftr-dimensions-shared-icon-stroke-64: 4px;
+  --nftr-dimensions-shared-icon-stroke-96: 6px;
+  --nftr-dimensions-shared-icon-stroke-128: 8px;
+  --nftr-dimensions-shared-icon-stroke-256: 16px;
+  --nftr-dimensions-shared-icon-stroke-512: 32px;
+  --nftr-dimensions-shared-layout-gutter: 12px;
+  --nftr-dimensions-shared-layout-section: 32px;
+  --nftr-dimensions-shared-radius-badge: 9999px;
+  --nftr-dimensions-shared-radius-code: 8px;
+  --nftr-dimensions-shared-radius-sm: 6px;
+  --nftr-dimensions-shared-radius-xs: 4px;
+  --nftr-dimensions-shared-space-2xl: 24px;
+  --nftr-dimensions-shared-space-2xs: 2px;
+  --nftr-dimensions-shared-space-3xl: 32px;
+  --nftr-dimensions-shared-space-4xl: 48px;
+  --nftr-dimensions-shared-space-hairline: 1px;
+  --nftr-dimensions-shared-space-lg: 16px;
+  --nftr-dimensions-shared-space-md: 12px;
+  --nftr-dimensions-shared-space-none: 0px;
+  --nftr-dimensions-shared-space-sm: 8px;
+  --nftr-dimensions-shared-space-xl: 20px;
+  --nftr-dimensions-shared-space-xs: 4px;
+
+  /* --- typography (116 tokens) --- */
+  --nftr-typography-font-family-code: SF Mono;
+  --nftr-typography-font-family-code-fallback: JetBrains Mono;
+  --nftr-typography-font-family-ui: SF Pro;
+  --nftr-typography-font-family-ui-fallback: Inter;
+  --nftr-typography-font-weight-bold: 700;
+  --nftr-typography-font-weight-medium: 500;
+  --nftr-typography-font-weight-regular: 400;
+  --nftr-typography-font-weight-semibold: 600;
+  --nftr-typography-ios-body-line-height: 22px;
+  --nftr-typography-ios-body-size: 17px;
+  --nftr-typography-ios-body-tracking: -0.43px;
+  --nftr-typography-ios-body-weight: 400;
+  --nftr-typography-ios-callout-line-height: 21px;
+  --nftr-typography-ios-callout-size: 16px;
+  --nftr-typography-ios-callout-tracking: -0.31px;
+  --nftr-typography-ios-callout-weight: 400;
+  --nftr-typography-ios-caption-1-line-height: 16px;
+  --nftr-typography-ios-caption-1-size: 12px;
+  --nftr-typography-ios-caption-1-tracking: 0px;
+  --nftr-typography-ios-caption-1-weight: 400;
+  --nftr-typography-ios-caption-2-line-height: 13px;
+  --nftr-typography-ios-caption-2-size: 11px;
+  --nftr-typography-ios-caption-2-tracking: 0.06px;
+  --nftr-typography-ios-caption-2-weight: 400;
+  --nftr-typography-ios-code-line-height: 18px;
+  --nftr-typography-ios-code-size: 13px;
+  --nftr-typography-ios-code-tracking: 0px;
+  --nftr-typography-ios-code-weight: 400;
+  --nftr-typography-ios-footnote-line-height: 18px;
+  --nftr-typography-ios-footnote-size: 13px;
+  --nftr-typography-ios-footnote-tracking: -0.08px;
+  --nftr-typography-ios-footnote-weight: 400;
+  --nftr-typography-ios-headline-line-height: 22px;
+  --nftr-typography-ios-headline-size: 17px;
+  --nftr-typography-ios-headline-tracking: -0.43px;
+  --nftr-typography-ios-headline-weight: 600;
+  --nftr-typography-ios-large-title-line-height: 41px;
+  --nftr-typography-ios-large-title-size: 34px;
+  --nftr-typography-ios-large-title-tracking: 0.4px;
+  --nftr-typography-ios-large-title-weight: 400;
+  --nftr-typography-ios-metric-lg-line-height: 41px;
+  --nftr-typography-ios-metric-lg-size: 34px;
+  --nftr-typography-ios-metric-lg-tracking: 0.4px;
+  --nftr-typography-ios-metric-lg-weight: 700;
+  --nftr-typography-ios-metric-md-line-height: 28px;
+  --nftr-typography-ios-metric-md-size: 22px;
+  --nftr-typography-ios-metric-md-tracking: -0.26px;
+  --nftr-typography-ios-metric-md-weight: 600;
+  --nftr-typography-ios-subheadline-line-height: 20px;
+  --nftr-typography-ios-subheadline-size: 15px;
+  --nftr-typography-ios-subheadline-tracking: -0.23px;
+  --nftr-typography-ios-subheadline-weight: 400;
+  --nftr-typography-ios-title-1-line-height: 34px;
+  --nftr-typography-ios-title-1-size: 28px;
+  --nftr-typography-ios-title-1-tracking: 0.38px;
+  --nftr-typography-ios-title-1-weight: 400;
+  --nftr-typography-ios-title-2-line-height: 28px;
+  --nftr-typography-ios-title-2-size: 22px;
+  --nftr-typography-ios-title-2-tracking: -0.26px;
+  --nftr-typography-ios-title-2-weight: 400;
+  --nftr-typography-ios-title-3-line-height: 25px;
+  --nftr-typography-ios-title-3-size: 20px;
+  --nftr-typography-ios-title-3-tracking: -0.45px;
+  --nftr-typography-ios-title-3-weight: 400;
+  --nftr-typography-macos-body-line-height: 18px;
+  --nftr-typography-macos-body-size: 13px;
+  --nftr-typography-macos-body-tracking: -0.08px;
+  --nftr-typography-macos-body-weight: 400;
+  --nftr-typography-macos-caption-1-line-height: 14px;
+  --nftr-typography-macos-caption-1-size: 11px;
+  --nftr-typography-macos-caption-1-tracking: 0px;
+  --nftr-typography-macos-caption-1-weight: 400;
+  --nftr-typography-macos-caption-2-line-height: 13px;
+  --nftr-typography-macos-caption-2-size: 10px;
+  --nftr-typography-macos-caption-2-tracking: 0.06px;
+  --nftr-typography-macos-caption-2-weight: 400;
+  --nftr-typography-macos-code-line-height: 16px;
+  --nftr-typography-macos-code-size: 12px;
+  --nftr-typography-macos-code-tracking: 0px;
+  --nftr-typography-macos-code-weight: 400;
+  --nftr-typography-macos-footnote-line-height: 16px;
+  --nftr-typography-macos-footnote-size: 12px;
+  --nftr-typography-macos-footnote-tracking: 0px;
+  --nftr-typography-macos-footnote-weight: 400;
+  --nftr-typography-macos-headline-line-height: 18px;
+  --nftr-typography-macos-headline-size: 13px;
+  --nftr-typography-macos-headline-tracking: -0.08px;
+  --nftr-typography-macos-headline-weight: 600;
+  --nftr-typography-macos-large-title-line-height: 32px;
+  --nftr-typography-macos-large-title-size: 26px;
+  --nftr-typography-macos-large-title-tracking: 0px;
+  --nftr-typography-macos-large-title-weight: 400;
+  --nftr-typography-macos-metric-lg-line-height: 34px;
+  --nftr-typography-macos-metric-lg-size: 28px;
+  --nftr-typography-macos-metric-lg-tracking: -0.3px;
+  --nftr-typography-macos-metric-lg-weight: 700;
+  --nftr-typography-macos-metric-md-line-height: 28px;
+  --nftr-typography-macos-metric-md-size: 22px;
+  --nftr-typography-macos-metric-md-tracking: -0.26px;
+  --nftr-typography-macos-metric-md-weight: 600;
+  --nftr-typography-macos-subheadline-line-height: 16px;
+  --nftr-typography-macos-subheadline-size: 12px;
+  --nftr-typography-macos-subheadline-tracking: 0px;
+  --nftr-typography-macos-subheadline-weight: 500;
+  --nftr-typography-macos-title-1-line-height: 28px;
+  --nftr-typography-macos-title-1-size: 22px;
+  --nftr-typography-macos-title-1-tracking: -0.26px;
+  --nftr-typography-macos-title-1-weight: 600;
+  --nftr-typography-macos-title-2-line-height: 22px;
+  --nftr-typography-macos-title-2-size: 17px;
+  --nftr-typography-macos-title-2-tracking: -0.2px;
+  --nftr-typography-macos-title-2-weight: 600;
+  --nftr-typography-macos-title-3-line-height: 20px;
+  --nftr-typography-macos-title-3-size: 15px;
+  --nftr-typography-macos-title-3-tracking: -0.15px;
+  --nftr-typography-macos-title-3-weight: 600;
+
+  /* --- components (96 tokens) --- */
+  --nftr-components-ios-button-gap: 8px;
+  --nftr-components-ios-button-height-lg: 50px;
+  --nftr-components-ios-button-height-md: 44px;
+  --nftr-components-ios-button-height-sm: 32px;
+  --nftr-components-ios-button-icon: 20px;
+  --nftr-components-ios-button-padding-x: 16px;
+  --nftr-components-ios-button-radius: 12px;
+  --nftr-components-ios-button-text: 17px;
+  --nftr-components-ios-button-touch-target: 44px;
+  --nftr-components-ios-card-gap: 12px;
+  --nftr-components-ios-card-padding: 16px;
+  --nftr-components-ios-card-radius: 16px;
+  --nftr-components-ios-code-block-line-height: 18px;
+  --nftr-components-ios-code-block-padding: 16px;
+  --nftr-components-ios-code-block-radius: 8px;
+  --nftr-components-ios-code-block-text: 13px;
+  --nftr-components-ios-dialog-button-height: 44px;
+  --nftr-components-ios-dialog-padding: 16px;
+  --nftr-components-ios-dialog-radius: 22px;
+  --nftr-components-ios-dialog-width: 270px;
+  --nftr-components-ios-input-height: 44px;
+  --nftr-components-ios-input-helper-gap: 4px;
+  --nftr-components-ios-input-icon: 20px;
+  --nftr-components-ios-input-label-gap: 8px;
+  --nftr-components-ios-input-padding-x: 12px;
+  --nftr-components-ios-input-radius: 12px;
+  --nftr-components-ios-input-text: 17px;
+  --nftr-components-ios-list-row-gap: 12px;
+  --nftr-components-ios-list-row-height-two-line: 60px;
+  --nftr-components-ios-list-row-icon: 24px;
+  --nftr-components-ios-list-row-min-height: 44px;
+  --nftr-components-ios-list-row-padding-x: 16px;
+  --nftr-components-ios-list-row-padding-y: 12px;
+  --nftr-components-ios-metric-card-gap: 4px;
+  --nftr-components-ios-metric-card-label: 13px;
+  --nftr-components-ios-metric-card-padding: 16px;
+  --nftr-components-ios-metric-card-radius: 16px;
+  --nftr-components-ios-metric-card-value: 34px;
+  --nftr-components-ios-nav-bar-height: 44px;
+  --nftr-components-ios-nav-bar-large-title-height: 52px;
+  --nftr-components-ios-nav-bar-padding-x: 16px;
+  --nftr-components-ios-segmented-height: 32px;
+  --nftr-components-ios-segmented-padding: 2px;
+  --nftr-components-ios-segmented-radius: 9px;
+  --nftr-components-ios-segmented-touch-target: 44px;
+  --nftr-components-ios-sheet-grabber-height: 5px;
+  --nftr-components-ios-sheet-grabber-width: 36px;
+  --nftr-components-ios-sheet-padding: 20px;
+  --nftr-components-ios-sheet-radius: 28px;
+  --nftr-components-ios-tab-bar-gap: 2px;
+  --nftr-components-ios-tab-bar-height: 49px;
+  --nftr-components-ios-tab-bar-icon: 24px;
+  --nftr-components-ios-tab-bar-label: 11px;
+  --nftr-components-ios-toast-min-height: 44px;
+  --nftr-components-ios-toast-padding: 12px;
+  --nftr-components-ios-toast-radius: 16px;
+  --nftr-components-ios-toggle-height: 31px;
+  --nftr-components-ios-toggle-thumb: 27px;
+  --nftr-components-ios-toggle-width: 51px;
+  --nftr-components-macos-button-gap: 6px;
+  --nftr-components-macos-button-height-lg: 36px;
+  --nftr-components-macos-button-height-md: 32px;
+  --nftr-components-macos-button-height-sm: 28px;
+  --nftr-components-macos-button-icon: 16px;
+  --nftr-components-macos-button-padding-x: 12px;
+  --nftr-components-macos-button-radius: 6px;
+  --nftr-components-macos-button-text: 13px;
+  --nftr-components-macos-card-gap: 12px;
+  --nftr-components-macos-card-padding: 16px;
+  --nftr-components-macos-card-radius: 10px;
+  --nftr-components-macos-checkbox-radius: 4px;
+  --nftr-components-macos-checkbox-size: 16px;
+  --nftr-components-macos-dialog-radius: 12px;
+  --nftr-components-macos-input-height-lg: 36px;
+  --nftr-components-macos-input-height-md: 32px;
+  --nftr-components-macos-input-helper-gap: 4px;
+  --nftr-components-macos-input-icon: 16px;
+  --nftr-components-macos-input-label-gap: 6px;
+  --nftr-components-macos-input-padding-x: 10px;
+  --nftr-components-macos-input-radius: 6px;
+  --nftr-components-macos-input-text: 13px;
+  --nftr-components-macos-nav-item-height: 36px;
+  --nftr-components-macos-toast-radius: 10px;
+  --nftr-components-macos-toggle-height: 22px;
+  --nftr-components-macos-toggle-thumb: 18px;
+  --nftr-components-macos-toggle-width: 38px;
+  --nftr-components-shared-badge-height: 24px;
+  --nftr-components-shared-badge-icon: 12px;
+  --nftr-components-shared-badge-padding-x: 8px;
+  --nftr-components-shared-badge-radius: 9999px;
+  --nftr-components-shared-badge-text: 12px;
+  --nftr-components-shared-chart-bar-radius: 4px;
+  --nftr-components-shared-chart-grid-width: 1px;
+  --nftr-components-shared-chart-height: 200px;
+  --nftr-components-shared-chart-line-width: 2px;
+  --nftr-components-shared-chart-point: 8px;
+
+  /* --- effects (47 tokens) --- */
+  --nftr-effects-ios-edge-highlight-y: 1px;
+  --nftr-effects-ios-focus-offset: 2px;
+  --nftr-effects-ios-focus-width: 2px;
+  --nftr-effects-ios-material-glass-control-blur: 20px;
+  --nftr-effects-ios-material-regular-blur: 24px;
+  --nftr-effects-ios-material-thick-blur: 40px;
+  --nftr-effects-ios-material-thin-blur: 16px;
+  --nftr-effects-ios-material-ultra-thin-blur: 8px;
+  --nftr-effects-macos-focus-spread: 3px;
+  --nftr-effects-shared-motion-duration-base-ms: 250ms;
+  --nftr-effects-shared-motion-duration-fast-ms: 180ms;
+  --nftr-effects-shared-motion-duration-instant-ms: 100ms;
+  --nftr-effects-shared-motion-duration-slow-ms: 400ms;
+  --nftr-effects-shared-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --nftr-effects-shared-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --nftr-effects-shared-motion-press-scale: 0.97;
+  --nftr-effects-shared-motion-reduced-duration-ms: 0ms;
+  --nftr-effects-shared-motion-spring-damping: 0.85;
+  --nftr-effects-shared-motion-spring-response: 0.35;
+  --nftr-effects-shared-opacity-disabled: 100;
+  --nftr-effects-shared-opacity-loading: 60;
+  --nftr-effects-shared-opacity-pressed: 82;
+  --nftr-effects-shared-shadow-lg-blur: 32px;
+  --nftr-effects-shared-shadow-lg-spread: -4px;
+  --nftr-effects-shared-shadow-lg-x: 0px;
+  --nftr-effects-shared-shadow-lg-y: 12px;
+  --nftr-effects-shared-shadow-md-blur: 16px;
+  --nftr-effects-shared-shadow-md-spread: 0px;
+  --nftr-effects-shared-shadow-md-x: 0px;
+  --nftr-effects-shared-shadow-md-y: 4px;
+  --nftr-effects-shared-shadow-sm-blur: 6px;
+  --nftr-effects-shared-shadow-sm-spread: -1px;
+  --nftr-effects-shared-shadow-sm-x: 0px;
+  --nftr-effects-shared-shadow-sm-y: 2px;
+  --nftr-effects-shared-shadow-xl-blur: 48px;
+  --nftr-effects-shared-shadow-xl-spread: -8px;
+  --nftr-effects-shared-shadow-xl-x: 0px;
+  --nftr-effects-shared-shadow-xl-y: 24px;
+  --nftr-effects-shared-shadow-xs-blur: 2px;
+  --nftr-effects-shared-shadow-xs-spread: 0px;
+  --nftr-effects-shared-shadow-xs-x: 0px;
+  --nftr-effects-shared-shadow-xs-y: 1px;
+  --nftr-effects-shared-z-base: 0;
+  --nftr-effects-shared-z-overlay: 200;
+  --nftr-effects-shared-z-sheet: 300;
+  --nftr-effects-shared-z-sticky: 100;
+  --nftr-effects-shared-z-toast: 400;
+
+  /* --- Font families wired to next/font/google --- */
+  --nftr-font-ui: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --nftr-font-code: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* --- Shared Shadows (Elevation strictly for Modal, Toast, Tooltip, Switch Thumb) --- */
+  --nftr-shadow-sm: 0 2px 6px -1px var(--nftr-semantic-effect-shadow-sm);
+  --nftr-shadow-lg: 0 12px 32px -4px var(--nftr-semantic-effect-shadow-lg);
+  --nftr-shadow-xl: 0 24px 48px -8px var(--nftr-semantic-effect-shadow-xl);
+
+  /* --- Motion --- */
+  --nftr-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nftr-fast: 150ms;
+  --nftr-base: 240ms;
+}
+
+/* ==========================================================================
+ * PLATFORM: macOS Desktop (Default — Clean, Crisp, Flat Hairline)
+ * ========================================================================== */
+[data-ds="nftr"],
+[data-ds="nftr"][data-platform="macos"] {
+  --nftr-ctrl-sm: var(--nftr-components-macos-button-height-sm);
+  --nftr-ctrl-md: var(--nftr-components-macos-button-height-md);
+  --nftr-ctrl-lg: var(--nftr-components-macos-button-height-lg);
+  --nftr-input-md: var(--nftr-components-macos-input-height-md);
+  --nftr-input-lg: var(--nftr-components-macos-input-height-lg);
+  --nftr-btn-px: var(--nftr-components-macos-button-padding-x);
+  --nftr-btn-px-sm: var(--nftr-dimensions-shared-space-sm);
+  --nftr-btn-gap: var(--nftr-components-macos-button-gap);
+  --nftr-input-px: var(--nftr-components-macos-input-padding-x);
+  --nftr-r-ctrl: var(--nftr-dimensions-macos-radius-control);
+  --nftr-r-card: var(--nftr-components-macos-card-radius);
+  --nftr-r-dialog: var(--nftr-components-macos-dialog-radius);
+  --nftr-r-pill-rounded: var(--nftr-dimensions-shared-radius-xs);
+  --nftr-icon-sz: var(--nftr-components-macos-button-icon);
+  --nftr-checkbox-sz: var(--nftr-components-macos-checkbox-size);
+  --nftr-checkbox-r: var(--nftr-components-macos-checkbox-radius);
+  --nftr-toggle-w: var(--nftr-components-macos-toggle-width);
+  --nftr-toggle-h: var(--nftr-components-macos-toggle-height);
+  --nftr-toggle-thumb: var(--nftr-components-macos-toggle-thumb);
+  --nftr-nav-h: var(--nftr-components-macos-nav-item-height);
+
+  /* Typography scale — macOS Desktop (13pt body/headline) */
+  --nftr-fs-title1: var(--nftr-typography-macos-title-1-size);
+  --nftr-lh-title1: var(--nftr-typography-macos-title-1-line-height);
+  --nftr-fs-title2: var(--nftr-typography-macos-title-2-size);
+  --nftr-lh-title2: var(--nftr-typography-macos-title-2-line-height);
+  --nftr-fs-title3: var(--nftr-typography-macos-title-3-size);
+  --nftr-lh-title3: var(--nftr-typography-macos-title-3-line-height);
+  --nftr-fs-headline: var(--nftr-typography-macos-headline-size);
+  --nftr-lh-headline: var(--nftr-typography-macos-headline-line-height);
+  --nftr-fs-body: var(--nftr-typography-macos-body-size);
+  --nftr-lh-body: var(--nftr-typography-macos-body-line-height);
+  --nftr-fs-sub: var(--nftr-typography-macos-subheadline-size);
+  --nftr-lh-sub: var(--nftr-typography-macos-subheadline-line-height);
+  --nftr-fs-footnote: var(--nftr-typography-macos-footnote-size);
+  --nftr-lh-footnote: var(--nftr-typography-macos-footnote-line-height);
+  --nftr-fs-caption1: var(--nftr-typography-macos-caption-1-size);
+  --nftr-lh-caption1: var(--nftr-typography-macos-caption-1-line-height);
+  --nftr-fs-caption2: var(--nftr-typography-macos-caption-2-size);
+  --nftr-lh-caption2: var(--nftr-typography-macos-caption-2-line-height);
+  --nftr-fs-code: var(--nftr-typography-macos-code-size);
+  --nftr-lh-code: var(--nftr-typography-macos-code-line-height);
+  --nftr-fs-metric-md: var(--nftr-typography-macos-metric-md-size);
+  --nftr-lh-metric-md: var(--nftr-typography-macos-metric-md-line-height);
+  --nftr-fs-metric-lg: var(--nftr-typography-macos-metric-lg-size);
+  --nftr-lh-metric-lg: var(--nftr-typography-macos-metric-lg-line-height);
+
+  /* 1-layer soft macOS focus halo */
+  --nftr-focus-ring: 0 0 0 3px var(--nftr-semantic-effect-focus-halo);
+}
+
+/* ==========================================================================
+ * PLATFORM: iOS Touch (Mobile Touch — 44px Controls, 17pt Body, 2-Layer Focus)
+ * ========================================================================== */
+[data-ds="nftr"][data-platform="ios"] {
+  --nftr-ctrl-sm: var(--nftr-components-ios-button-height-sm);
+  --nftr-ctrl-md: var(--nftr-components-ios-button-height-md);
+  --nftr-ctrl-lg: var(--nftr-components-ios-button-height-lg);
+  --nftr-input-md: var(--nftr-components-ios-input-height);
+  --nftr-input-lg: var(--nftr-dimensions-ios-size-control-lg);
+  --nftr-btn-px: var(--nftr-components-ios-button-padding-x);
+  --nftr-btn-px-sm: var(--nftr-dimensions-shared-space-md);
+  --nftr-btn-gap: var(--nftr-components-ios-button-gap);
+  --nftr-input-px: var(--nftr-components-ios-input-padding-x);
+  --nftr-r-ctrl: var(--nftr-components-ios-button-radius);
+  --nftr-r-card: var(--nftr-components-ios-card-radius);
+  --nftr-r-dialog: var(--nftr-components-ios-dialog-radius);
+  --nftr-r-pill-rounded: var(--nftr-dimensions-shared-radius-sm);
+  --nftr-icon-sz: var(--nftr-components-ios-button-icon);
+  --nftr-checkbox-sz: 20px;
+  --nftr-checkbox-r: var(--nftr-dimensions-shared-radius-sm);
+  --nftr-toggle-w: var(--nftr-components-ios-toggle-width);
+  --nftr-toggle-h: var(--nftr-components-ios-toggle-height);
+  --nftr-toggle-thumb: var(--nftr-components-ios-toggle-thumb);
+  --nftr-nav-h: var(--nftr-components-ios-list-row-min-height);
+
+  /* Typography scale — iOS Touch (17pt body/headline) */
+  --nftr-fs-title1: var(--nftr-typography-ios-title-1-size);
+  --nftr-lh-title1: var(--nftr-typography-ios-title-1-line-height);
+  --nftr-fs-title2: var(--nftr-typography-ios-title-2-size);
+  --nftr-lh-title2: var(--nftr-typography-ios-title-2-line-height);
+  --nftr-fs-title3: var(--nftr-typography-ios-title-3-size);
+  --nftr-lh-title3: var(--nftr-typography-ios-title-3-line-height);
+  --nftr-fs-headline: var(--nftr-typography-ios-headline-size);
+  --nftr-lh-headline: var(--nftr-typography-ios-headline-line-height);
+  --nftr-fs-body: var(--nftr-typography-ios-body-size);
+  --nftr-lh-body: var(--nftr-typography-ios-body-line-height);
+  --nftr-fs-sub: var(--nftr-typography-ios-subheadline-size);
+  --nftr-lh-sub: var(--nftr-typography-ios-subheadline-line-height);
+  --nftr-fs-footnote: var(--nftr-typography-ios-footnote-size);
+  --nftr-lh-footnote: var(--nftr-typography-ios-footnote-line-height);
+  --nftr-fs-caption1: var(--nftr-typography-ios-caption-1-size);
+  --nftr-lh-caption1: var(--nftr-typography-ios-caption-1-line-height);
+  --nftr-fs-caption2: var(--nftr-typography-ios-caption-2-size);
+  --nftr-lh-caption2: var(--nftr-typography-ios-caption-2-line-height);
+  --nftr-fs-code: var(--nftr-typography-ios-code-size);
+  --nftr-lh-code: var(--nftr-typography-ios-code-line-height);
+  --nftr-fs-metric-md: var(--nftr-typography-ios-metric-md-size);
+  --nftr-lh-metric-md: var(--nftr-typography-ios-metric-md-line-height);
+  --nftr-fs-metric-lg: var(--nftr-typography-ios-metric-lg-size);
+  --nftr-lh-metric-lg: var(--nftr-typography-ios-metric-lg-line-height);
+
+  /* 2-layer high-contrast iOS focus ring */
+  --nftr-focus-ring: 0 0 0 2px var(--nftr-semantic-surface-canvas), 0 0 0 4px var(--nftr-semantic-border-focus);
+}
+
+/* Scoped NFTR utility rules */
+[data-ds="nftr"] {
+  font-family: var(--nftr-font-ui);
+  font-size: var(--nftr-fs-body);
+  line-height: var(--nftr-lh-body);
+  color: var(--nftr-semantic-text-primary);
+}
+[data-ds="nftr"] .nftr-card {
+  background-color: var(--nftr-semantic-surface-canvas);
+  border: 1px solid var(--nftr-semantic-border-default);
+  border-radius: var(--nftr-r-card);
+  transition: border-color var(--nftr-fast) var(--nftr-ease), border-radius var(--nftr-base) var(--nftr-ease);
+}
+[data-ds="nftr"] .nftr-card:hover {
+  border-color: var(--nftr-primitives-color-gray-light-4);
+}
+[data-ds="nftr"] .nftr-focusable:focus-visible,
+[data-ds="nftr"] .nftr-focusable:focus-within {
+  outline: none;
+  border-color: var(--nftr-semantic-border-focus) !important;
+  box-shadow: var(--nftr-focus-ring);
+}
+[data-ds="nftr"] .nftr-btn {
+  transition: background-color var(--nftr-fast) var(--nftr-ease), border-color var(--nftr-fast) var(--nftr-ease), height var(--nftr-base) var(--nftr-ease), border-radius var(--nftr-base) var(--nftr-ease), font-size var(--nftr-base) var(--nftr-ease), transform var(--nftr-fast) var(--nftr-ease);
+}
+[data-ds="nftr"] .nftr-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+[data-ds="nftr"] .nftr-code {
+  font-family: var(--nftr-font-code);
+  font-size: var(--nftr-fs-code);
+  line-height: var(--nftr-lh-code);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ds="nftr"] * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

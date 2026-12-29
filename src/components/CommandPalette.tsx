@@ -18,6 +18,8 @@ import {
   Users,
   Receipt,
   FileText,
+  Layers,
+  HeartPulse,
 } from "lucide-react";
 import type { AppRoute } from "@/components/AppShell";
 import type { CustomerRecord } from "@/data/homeData";
@@ -206,6 +208,32 @@ export function CommandPalette({
         meta: "/chat",
         run: () => {
           onNavigate("/chat");
+          onClose();
+        },
+      });
+    }
+
+    if (!q || "nftr treasury finance cash flow macos ios comparison".includes(q)) {
+      items.push({
+        id: "nav-nftr-treasury",
+        group: "Navigation",
+        label: "Go to NFTR Treasury (Dual-Platform Comparison)",
+        meta: "/nftr/treasury",
+        run: () => {
+          onNavigate("/nftr/treasury");
+          onClose();
+        },
+      });
+    }
+
+    if (!q || "nftr clinical ops medical vitals payout modal macos ios comparison".includes(q)) {
+      items.push({
+        id: "nav-nftr-clinical",
+        group: "Navigation",
+        label: "Go to NFTR Clinical Ops (Dual-Platform Comparison)",
+        meta: "/nftr/clinical",
+        run: () => {
+          onNavigate("/nftr/clinical");
           onClose();
         },
       });
@@ -570,7 +598,7 @@ export function CommandPalette({
               setQuery(e.target.value);
               setActiveIdx(0);
             }}
-            placeholder="Search 7 pages, apps, API keys, invoices, chat threads, or patients..."
+            placeholder="Search 9 pages, NFTR templates, apps, API keys, invoices, or patients..."
             className="w-full bg-transparent outline-none"
             style={{
               color: "var(--semantic-text-strong)",
@@ -699,6 +727,16 @@ export function CommandPalette({
                         />
                       ) : item.id === "nav-chat" ? (
                         <MessageSquare
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
+                      ) : item.id === "nav-nftr-treasury" ? (
+                        <Layers
+                          size={14}
+                          style={{ color: "var(--semantic-brand-primary)" }}
+                        />
+                      ) : item.id === "nav-nftr-clinical" ? (
+                        <HeartPulse
                           size={14}
                           style={{ color: "var(--semantic-brand-primary)" }}
                         />

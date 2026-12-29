@@ -29,6 +29,8 @@ import {
   Pin,
   Archive,
   X,
+  Layers,
+  HeartPulse,
 } from "lucide-react";
 import type { ChatSidebarFilter } from "@/data/chatData";
 
@@ -100,6 +102,15 @@ const TEAM_MENU: {
   { label: "Integrations", href: "/team/integrations", icon: Blocks },
   { label: "Notifications", icon: Bell },
   { label: "Account", icon: ShieldCheck },
+];
+
+const NFTR_COMPARISON_MENU: {
+  label: string;
+  href: "/nftr/treasury" | "/nftr/clinical";
+  icon: typeof Layers;
+}[] = [
+  { label: "NFTR Treasury", href: "/nftr/treasury", icon: Layers },
+  { label: "NFTR Clinical Ops", href: "/nftr/clinical", icon: HeartPulse },
 ];
 
 export function Sidebar({
@@ -587,6 +598,109 @@ export function Sidebar({
               })}
             </nav>
           )}
+
+          {/* NFTR COMPARISON Section (Isolated Dual-Platform Apple HIG Preview) */}
+          <div
+            className="flex flex-col gap-1 pt-3"
+            style={{ borderTop: "1px solid var(--semantic-border-subtle)" }}
+          >
+            {!isCompact && (
+              <div
+                className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.06em]"
+                style={{ color: "var(--semantic-text-muted)" }}
+              >
+                NFTR Comparison
+              </div>
+            )}
+            <nav
+              className="flex flex-col gap-1"
+              aria-label="NFTR Comparison navigation"
+            >
+              {NFTR_COMPARISON_MENU.map((item) => {
+                const Icon = item.icon;
+                const active = isRouteActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => {
+                      if (isDrawer) onCloseMobile();
+                    }}
+                    title={isCompact ? `${item.label} (NFTR)` : undefined}
+                    aria-current={active ? "page" : undefined}
+                    className={`tactile-btn group relative flex items-center ${
+                      isCompact
+                        ? "justify-center px-0"
+                        : "justify-between px-2.5"
+                    } w-full cursor-pointer no-underline ${
+                      active ? "" : "hover:bg-[var(--semantic-surface-control)]"
+                    }`}
+                    style={{
+                      height: "var(--primitive-control-height-lg)",
+                      borderRadius: "var(--primitive-radius-dialog)",
+                      backgroundColor: active
+                        ? "var(--semantic-brand-primary)"
+                        : "transparent",
+                      color: active
+                        ? "var(--semantic-text-inverse)"
+                        : "var(--semantic-text-control)",
+                      fontWeight: active
+                        ? "var(--typography-font-weight-semibold)"
+                        : "var(--typography-font-weight-medium)",
+                    }}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        size={16}
+                        strokeWidth={1.65}
+                        style={{
+                          color: active
+                            ? "var(--semantic-text-inverse)"
+                            : "var(--semantic-brand-primary)",
+                        }}
+                      />
+                      {!isCompact && (
+                        <span className="truncate">{item.label}</span>
+                      )}
+                    </span>
+                    {!isCompact && (
+                      <span
+                        className="px-1.5 py-0.5 font-semibold tracking-wide shrink-0"
+                        style={{
+                          borderRadius: "var(--primitive-radius-control)",
+                          backgroundColor: active
+                            ? "rgba(255,255,255,0.22)"
+                            : "var(--semantic-brand-subtle)",
+                          color: active
+                            ? "var(--semantic-text-inverse)"
+                            : "var(--semantic-brand-ink)",
+                          fontSize: "10px",
+                          lineHeight: "12px",
+                        }}
+                      >
+                        NFTR
+                      </span>
+                    )}
+                    {isCompact && (
+                      <span
+                        className="pointer-events-none absolute left-full z-40 ml-2.5 whitespace-nowrap px-2 py-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                        style={{
+                          backgroundColor: "var(--semantic-surface-inverse)",
+                          color: "var(--semantic-text-inverse)",
+                          borderRadius: "var(--primitive-radius-control)",
+                          fontSize:
+                            "var(--typography-text-single-line-small-size)",
+                          boxShadow: "var(--shadow-popover)",
+                        }}
+                      >
+                        {item.label} (NFTR)
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
         </div>
 
         {/* Bottom Block */}

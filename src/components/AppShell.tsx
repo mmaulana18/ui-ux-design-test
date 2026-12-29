@@ -31,7 +31,9 @@ export type AppRoute =
   | "/medical-report"
   | "/team/billing"
   | "/team/integrations"
-  | "/chat";
+  | "/chat"
+  | "/nftr/treasury"
+  | "/nftr/clinical";
 
 interface AppShellContextValue {
   pushToast: (
